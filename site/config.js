@@ -19,7 +19,7 @@
    The page uses relative paths only: the folder can be served from any subfolder, e.g. example.org/aide/.
    The detection API of imstillmine.com (https://api.imstillmine.com) only answers sites whose origin has been
    registered with us (CORS): see "For webmasters" in README.md. */
-window.IMSM_API_BASE = 'https://api.imstillmine.com';
+window.IMSM_API_BASE = '';
 window.IMSM_HEATMAPS = false;
 window.IMSM_EXIT_URL = 'https://www.google.com/search?q=m%C3%A9t%C3%A9o';
 window.IMSM_BRAND = {
