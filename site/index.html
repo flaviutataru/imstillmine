@@ -3,12 +3,18 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.imstillmine.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"/>
+<meta name="referrer" content="no-referrer"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex, nofollow" name="robots"/>
 <title data-i="s.title">I’m Still Mine</title>
 <link rel="icon" href="brand/logo-mark.svg" type="image/svg+xml"/>
 <meta content="#d7262e" name="theme-color"/>
 <link href="fonts/fonts.css" rel="stylesheet"/>
+<script src="config.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="api.js" defer></script>
+<script src="app.js" defer></script>
 <style>
 /* VOICE: tender, calm, never judging; a quiet notebook, not a campaign
    IDEA: a pocket notebook she opens alone, page by page
@@ -340,11 +346,25 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 .hmtog label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:22px;padding:6px 12px;font-size:14px}.hmtog label.dis{opacity:.5}
 .hm .sw{width:12px;height:12px;border-radius:3px;display:inline-block}
 .hmimg{position:relative}.hmimg canvas,.hmimg img{display:block;width:100%;height:auto;border-radius:10px}.hmimg>*:not(:first-child){position:absolute;inset:0}
+
+/* accessibility and layout fixes */
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none}
+.skip:focus{top:8px}
+label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+#detail .rows span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#detail .rows span:last-child{text-align:end}
+.dim{opacity:.8}
+.sendbox{border:2px solid var(--line);border-radius:14px;padding:16px;margin:14px 0;background:var(--bg)}
+.sendbox ul{margin:8px 0 12px;padding-inline-start:20px}
+.sendbox label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
+.sendbox label.chk input{margin-top:4px;flex:none}
 </style>
 </head>
 <body>
+<a class="skip" id="skipLink" href="#accueil">Aller au contenu</a>
 <header class="top">
-<a aria-label="I’m Still Mine" class="brand" href="#accueil"><svg class="logo" aria-hidden="true" viewBox="0 0 200 124" role="img" aria-label="I’m Still Mine">
+<a aria-label="I’m Still Mine" class="brand" href="#accueil"><svg class="logo" aria-hidden="true" focusable="false" viewBox="0 0 200 124" direction="ltr" style="direction:ltr;unicode-bidi:isolate">
   <text x="8" y="54" font-family="Literata, Georgia, serif" font-size="46" font-weight="500" fill="#2b0a0d">I’m Still</text>
   <path d="M178.5 55 C 179.5 70, 181.5 80, 176.5 88" fill="none" stroke="#d7262e" stroke-width="2.6" stroke-linecap="round"/>
   <path d="M176.5 88 q -7 -2 -8 4 q 1 6 8 3 q 4 -3 0 -7" fill="none" stroke="#d7262e" stroke-width="2.6" stroke-linecap="round"/>
@@ -363,7 +383,7 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 </nav>
 </header>
 <!-- ============ ACCUEIL ============ -->
-<div class="view" id="v-accueil">
+<div class="view on" id="v-accueil" role="main">
 <section class="hero">
 <svg aria-hidden="true" class="shatter" viewBox="0 0 1200 620" preserveAspectRatio="xMaxYMid slice">
 <g class="shards" opacity=".7"><path class="shard" d="M905 250 L1010 170 L1060 300 Z"/><path class="shard" d="M905 250 L840 380 L960 410 Z"/></g>
@@ -424,7 +444,7 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <div class="kpis"><div><b id="kChecks">–</b><span data-i="h.stats.checks">Images vérifiées</span></div><div><b id="kLikely">–</b><span data-i="h.stats.likely">Avec des signes clairs de trucage</span></div><div><b id="kApts">–</b><span data-i="h.stats.apts">Demandes d'aide transmises à des soignants</span></div></div>
 <svg id="statsChart" class="chart" viewBox="0 0 300 90" role="img" aria-label=""></svg>
 <p class="small"><span data-i="h.stats.days">30 derniers jours</span> · <span data-i="h.stats.note">De simples compteurs, sans aucune donnée personnelle.</span></p>
-<p class="small hide" id="statsNone" data-i="h.stats.none">Pas encore de chiffres : le site vient d'ouvrir.</p>
+<p class="small hide" id="statsNone">Pas encore de chiffres : le site vient d'ouvrir.</p>
 </div>
 </div>
 </section>
@@ -529,7 +549,7 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <p class="lede" data-i="s.plateformes.2">Vous pouvez proposer ce parcours à vos futures créatrices et futurs créateurs, au moment de leur inscription. C'est gratuit, et aucune donnée n'est échangée.</p>
 <h2 data-i="s.plateformes.3">Ce que nous vous demandons</h2>
 <p data-i="s.plateformes.4">Un simple lien sur votre page d'inscription créateur, votre centre d'aide ou votre page sécurité. Par exemple :</p>
-<pre id="snip"><code>&lt;a href="https://imstillmine.com" rel="noopener"&gt;
+<pre id="snip"><code>&lt;a href="https://imstillmine.com" rel="noopener noreferrer"&gt;
   Avant de vous lancer : 10 minutes pour y réfléchir
 &lt;/a&gt;</code></pre>
 <div class="nav" style="margin-top:8px"><span class="small" id="snipMsg"></span><button data-i="s.plateformes.5" id="copySnip">Copier le code</button></div>
@@ -561,13 +581,13 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <label class="f" data-i="s.soignants.7" for="jp">Profession</label>
 <select id="jp"><option value="psychiatre" data-i="s.soignants.8">Psychiatre</option><option value="psychologue" data-i="s.soignants.9">Psychologue</option><option value="generaliste" data-i="s.soignants.10">Médecin généraliste</option><option value="sage-femme" data-i="s.soignants.11">Sage-femme</option><option value="autre" data-i="s.soignants.12">Autre</option></select>
 <label class="f" data-i="s.soignants.18" for="je">Adresse e-mail professionnelle</label><input autocomplete="email" id="je" maxlength="254" required="" type="email"/>
-<label class="f" data-i="s.soignants.13" for="jr">Numéro RPPS</label><input data-ip="s.ph.1" id="jr" maxlength="20" inputmode="numeric" placeholder="11 chiffres"/>
+<label class="f" data-i="s.soignants.13" for="jr">Numéro RPPS</label><input data-ip="s.ph.1" id="jr" maxlength="20" inputmode="numeric" autocomplete="off" required="" pattern="[0-9 .\-]{11,20}" placeholder="11 chiffres"/>
 <label class="f" data-i="s.soignants.14" for="jv">Ville d'exercice</label><input data-ip="s.ph.2" id="jv" maxlength="80" placeholder="Lorient" required=""/>
 <label class="f" data-i="s.soignants.15" for="jh">Heures par mois que vous pouvez offrir</label><input id="jh" max="40" min="1" type="number" value="4"/>
 <label class="f" data-i="s.soignants.16" for="jm">Un mot sur votre pratique (facultatif)</label><textarea id="jm" rows="3"></textarea>
 <div class="nav"><span></span><button class="main" data-i="s.soignants.17" type="submit">Envoyer ma candidature</button></div>
 </form>
-<div class="alert hide" id="joinOk"></div>
+<div class="alert hide" id="joinOk" role="status"></div>
 </div>
 </main>
 </div>
@@ -580,15 +600,15 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <h2 data-i="s.photos.4">1. Bloquer la diffusion avec StopNCII.org</h2>
 <p data-i="s.photos.5">Tu choisis tes photos ou vidéos intimes sur ton téléphone. Le site en calcule une empreinte numérique sur ton appareil : <b>l'image elle-même ne quitte jamais ton téléphone.</b> Seule l'empreinte est envoyée aux plateformes partenaires, qui bloquent ou retirent les copies.</p>
 <p data-i="s.photos.6">Plateformes partenaires, entre autres : Facebook, Instagram, Threads, TikTok, Snapchat, Reddit, OnlyFans, Bumble, Bluesky et Aylo (Pornhub).</p>
-<div class="ctas" data-i="s.photos.7"><a class="btn main" href="https://stopncii.org/?lang=fr-fr" rel="noopener">Ouvrir StopNCII.org</a></div>
-<p class="small" data-i="s.photos.8">Réservé aux personnes majeures. Pour une image prise avant tes 18 ans : <a href="https://takeitdown.ncmec.org/fr/" rel="noopener">Take It Down</a>.</p>
+<div class="ctas" data-i="s.photos.7"><a class="btn main" href="https://stopncii.org/?lang=fr-fr" rel="noopener noreferrer">Ouvrir StopNCII.org</a></div>
+<p class="small" data-i="s.photos.8">Réservé aux personnes majeures. Pour une image prise avant tes 18 ans : <a href="https://takeitdown.ncmec.org/fr/" rel="noopener noreferrer">Take It Down</a>.</p>
 <h2 data-i="s.photos.9">2. Chercher où une photo apparaît</h2>
 <p data-i="s.photos.10">La recherche d'image inversée retrouve les pages qui contiennent la même photo, ou une photo très proche. Essaie plusieurs outils : ils ne trouvent pas les mêmes résultats.</p>
 <div class="tools" data-i="s.photos.11">
-<a href="https://lens.google.com" rel="noopener"><b>Google Lens</b><span>Le plus large. Fonctionne aussi depuis l'appli Google.</span></a>
-<a href="https://www.bing.com/visualsearch" rel="noopener"><b>Bing Visual Search</b><span>Résultats souvent différents de Google.</span></a>
-<a href="https://tineye.com" rel="noopener"><b>TinEye</b><span>Retrouve les copies exactes, même recadrées.</span></a>
-<a href="https://yandex.com/images" rel="noopener"><b>Yandex Images</b><span>Souvent efficace sur les visages.</span></a>
+<a href="https://lens.google.com" rel="noopener noreferrer"><b>Google Lens</b><span>Le plus large. Fonctionne aussi depuis l'appli Google.</span></a>
+<a href="https://www.bing.com/visualsearch" rel="noopener noreferrer"><b>Bing Visual Search</b><span>Résultats souvent différents de Google.</span></a>
+<a href="https://tineye.com" rel="noopener noreferrer"><b>TinEye</b><span>Retrouve les copies exactes, même recadrées.</span></a>
+<a href="https://yandex.com/images" rel="noopener noreferrer"><b>Yandex Images</b><span>Souvent efficace sur les visages.</span></a>
 </div>
 <ul class="facts" style="margin-top:14px">
 <li data-i="s.photos.12">Utilise une photo que tu as toi-même publiée, puis une version recadrée sur ton visage.</li>
@@ -597,9 +617,9 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <h2 data-i="s.photos.14">3. Si tu trouves une fuite ou un deepfake</h2>
 <ol class="facts">
 <li data-i="s.photos.15"><b>Garde des preuves avant tout</b> : adresse de la page, date, captures d'écran. Ne contacte pas la personne qui a publié.</li>
-<li data-i="s.photos.16"><b>Signale au site</b>. Sur Reddit, le formulaire de signalement prévoit les images intimes publiées sans consentement : <a href="https://www.reddit.com/report" rel="noopener">reddit.com/report</a>.</li>
+<li data-i="s.photos.16"><b>Signale au site</b>. Sur Reddit, le formulaire de signalement prévoit les images intimes publiées sans consentement : <a href="https://www.reddit.com/report" rel="noopener noreferrer">reddit.com/report</a>.</li>
 <li data-i="s.photos.17"><b>Demande à Google de retirer les résultats</b> : son centre d'aide propose un formulaire pour les images explicites non consenties, y compris les fausses.</li>
-<li data-i="s.photos.18"><b>Signale aux autorités</b> sur <a href="https://www.internet-signalement.gouv.fr" rel="noopener">internet-signalement.gouv.fr</a> (Pharos), et porte plainte. En France, diffuser un deepfake sexuel sans consentement est un délit depuis la loi du 21 mai 2024.</li>
+<li data-i="s.photos.18"><b>Signale aux autorités</b> sur <a href="https://www.internet-signalement.gouv.fr" rel="noopener noreferrer">internet-signalement.gouv.fr</a> (Pharos), et porte plainte. En France, diffuser un deepfake sexuel sans consentement est un délit depuis la loi du 21 mai 2024.</li>
 <li data-i="s.photos.19"><b>Ne reste pas seule</b> : 3018 (cyberviolences), 3919 (Violences Femmes Info, 24 h/24), ou une demande de rendez-vous dans <a href="#parcours">le parcours</a>.</li>
 </ol>
 <div class="page" style="animation:none;margin-top:28px">
@@ -616,12 +636,12 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <h1 data-i="s.outils.1">Vérifier une image trouvée en ligne</h1>
 <div class="priv" data-i="s.outils.2">Ton selfie et la comparaison de visage restent sur ton appareil. Seule l'image suspecte est envoyée à notre serveur, en morceaux, pour chercher un trucage : elle n'est jamais enregistrée et elle est libérée de la mémoire dès la réponse. Les résultats sont des indices, pas des preuves.</div>
 <p class="small hide" id="oStatus" role="status"></p>
-<div class="tabs" style="margin-top:20px">
-<button class="on" data-i="s.outils.3" data-o="t1">1. Est-ce mon visage ?</button>
-<button data-i="s.outils.4" data-o="t2">2. L'image est-elle truquée ?</button>
-<button data-i="o.tab3" data-o="t3">3. Vient-elle de mon téléphone ?</button>
+<div class="tabs" style="margin-top:20px" id="oTabs">
+<button class="on" data-i="s.outils.3" data-o="t1" id="tab-t1" aria-controls="o-t1">1. Est-ce mon visage ?</button>
+<button data-i="s.outils.4" data-o="t2" id="tab-t2" aria-controls="o-t2">2. L'image est-elle truquée ?</button>
+<button data-i="o.tab3" data-o="t3" id="tab-t3" aria-controls="o-t3">3. Vient-elle de mon téléphone ?</button>
 </div>
-<section id="o-t1">
+<section id="o-t1" role="tabpanel" aria-labelledby="tab-t1">
 <div class="page" style="animation:none">
 <div class="kicker" data-i="s.outils.5">Étape 1</div>
 <h3 data-i="s.outils.6">Un selfie en direct</h3>
@@ -637,7 +657,7 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <div class="meter"><i id="chalBar" style="width:0"></i></div>
 <button data-i="s.outils.9" id="camStop" style="margin-top:10px">Arrêter</button>
 </div>
-<p class="hide" id="refOk" style="margin-top:12px"></p>
+<p class="hide" id="refOk" style="margin-top:12px" aria-live="polite"></p>
 </div>
 <div class="page dim" id="step2" style="animation:none;margin-top:16px">
 <div class="kicker" data-i="s.outils.10">Étape 2</div>
@@ -645,24 +665,25 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <p data-i="s.outils.12">Une capture d'écran suffit. Si plusieurs personnes apparaissent, chaque visage est comparé.</p>
 <label class="f" data-i="s.outils.13" for="sus">Choisir l'image</label><input accept="image/*" id="sus" type="file"/>
 <canvas class="hide" id="matchCv"></canvas>
-<div id="matchOut"></div>
+<div id="matchOut" aria-live="polite"></div>
 </div>
 </section>
-<section class="hide" id="o-t3">
+<section class="hide" id="o-t3" role="tabpanel" aria-labelledby="tab-t3">
 <div class="page" style="animation:none">
 <h3 data-i="o.p.title">Retrouver l'empreinte de ton appareil photo (PRNU)</h3>
 <div data-i="o.p.intro"></div>
 <p class="small" data-i="o.p.soon">Cet outil arrive bientôt.</p>
 </div>
 </section>
-<section class="hide" id="o-t2">
+<section class="hide" id="o-t2" role="tabpanel" aria-labelledby="tab-t2">
 <div class="page" style="animation:none">
 <h3 data-i="s.outils.14">Chercher des signes de génération ou de retouche</h3>
 <p data-i="s.outils.15">L'image est envoyée à notre serveur en morceaux mélangés. Il lit les informations cachées du fichier : les marquages « image générée par IA », les réglages laissés par les générateurs d'images et les applications de retouche du visage. Il répond par un verdict simple, puis efface tout. Il n'analyse pas encore les pixels : une image sans marquage peut quand même être un deepfake.</p>
 <label class="f" data-i="s.outils.16" for="f2">Choisir l'image</label><input accept="image/*" id="f2" type="file"/>
 <p class="small" data-i="o.minor">.</p>
 <p class="small" data-i="s.outils.17">Pour un résultat plus parlant, utilise le fichier d'origine plutôt qu'une capture d'écran quand c'est possible.</p>
-<div id="sigOut"></div>
+<div id="sendBox" class="sendbox hide"></div>
+<div id="sigOut" aria-live="polite"></div>
 </div>
 <div class="page hide" id="bodyChk" style="animation:none;margin-top:16px">
 <h3 data-i="s.outils.18">Compare avec ton propre corps</h3>
@@ -711,14 +732,14 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <button data-t="slots">Mes disponibilités</button>
 <button data-t="review">Relire le contenu</button>
 </div>
-<section id="t-inbox">
+<section id="t-inbox" role="tabpanel">
 <div class="grid2">
 <div id="list"></div>
 <div class="page" id="detail" style="animation:none"></div>
 </div>
 <div class="priv" style="margin-top:20px"><b>Ce que vous ne voyez jamais :</b> son vrai nom (sauf si elle le donne), son parcours dans l'application, ses réponses à l'auto-évaluation, son adresse IP. Elle ne transmet que ce qu'elle écrit dans sa demande.</div>
 </section>
-<section class="hide" id="t-slots">
+<section class="hide" id="t-slots" role="tabpanel">
 <div class="page" style="animation:none">
 <h2>Créneaux proposés</h2>
 <p>Touchez un créneau pour l'ouvrir ou le fermer. Seuls les créneaux ouverts sont proposés aux utilisatrices, sans votre agenda complet.</p>
@@ -728,7 +749,7 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 <select id="mode"><option>Cabinet et téléconsultation</option><option>Cabinet uniquement</option><option>Téléconsultation uniquement</option></select>
 </div>
 </section>
-<section class="hide" id="t-review">
+<section class="hide" id="t-review" role="tabpanel">
 <div class="page" style="animation:none">
 <h2>Vos remarques sur le contenu</h2>
 <p>Pour chaque écran du parcours, notez ce qui est inexact, maladroit ou manquant. Le bouton en bas rassemble tout en un texte à renvoyer à Flaviu.</p>
@@ -737,248 +758,35 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
 </div>
 </section>
 </main></div>
+<!-- ============ WEBMESTRES (héberger une copie) ============ -->
+<div class="view" id="v-webmaster"><main>
+<h1 data-i="w.title">Héberger une copie du site</h1>
+<p class="lede" data-i="w.intro">I’m Still Mine est libre et gratuit. Vous pouvez en héberger une copie sur votre propre domaine, en français ou dans l’une des 20 langues. Le code et les instructions sont sur GitHub.</p>
+<div class="alert"><b data-i="w.reachT">Notre portée</b><br><span data-i="w.reachIntro">Nombre de copies actives connues, tous domaines confondus. De petits nombres sont affichés « &lt;10 » pour ne rien révéler d’un site en particulier.</span><p class="big" id="wReach" style="margin:10px 0 0" aria-live="polite">—</p></div>
+<h2 data-i="w.howT">Comment faire</h2>
+<ul class="facts">
+<li data-i="w.how1">Clonez le dépôt et lancez <code>install.sh --domain votre-domaine.org --email vous@exemple.org</code> (serveur complet), ou <code>install.sh --path /aide</code> pour un sous-dossier d’un site existant.</li>
+<li data-i="w.how2">Sans serveur : <code>deploy/make-static-zip.sh</code> produit un zip prêt pour Netlify, Cloudflare Pages ou un hébergement Apache (voir <code>deploy/static-hosting.md</code>).</li>
+<li data-i="w.how3">Par défaut la copie appelle notre API (api.imstillmine.com), qui ne répond qu’aux domaines enregistrés. Enregistrez le vôtre ci-dessous.</li>
+</ul>
+<h2 data-i="w.regT">Enregistrer votre domaine</h2>
+<p data-i="w.regIntro">Pour que votre copie puisse utiliser notre API de vérification, dites-nous son origine. Nous vous répondons par e-mail.</p>
+<form id="wmF">
+<label class="f" data-i="w.regOrigin" for="wmOrigin">Origine de votre site (https://…)</label><input id="wmOrigin" type="url" inputmode="url" placeholder="https://aide.exemple.org" required maxlength="190"/>
+<label class="f" data-i="w.regEmail" for="wmEmail">Adresse e-mail de contact</label><input id="wmEmail" type="email" autocomplete="email" required maxlength="254"/>
+<label class="f" data-i="w.regNote" for="wmNote">Un mot sur votre projet (facultatif)</label><textarea id="wmNote" rows="3" maxlength="600"></textarea>
+<div class="nav"><span></span><button class="main" type="submit" data-i="w.regSubmit">Envoyer la demande</button></div>
+</form>
+<div class="alert hide" id="wmOk" role="status"></div>
+<p class="small" style="margin-top:20px"><a href="https://github.com/flaviutataru/imstillmine" target="_blank" rel="noopener noreferrer" data-i="w.repo">Voir le code sur GitHub</a></p>
+</main></div>
 <footer class="foot">
 <div class="wrapw fgrid">
 <div data-i="s.foot.1"><b>Besoin d'aide maintenant ?</b><br/>En France : urgence 17 ou SMS au 114 · Violences Femmes Info : 3919 (24 h/24) · Moins de 18 ans : 119 · Fil Santé Jeunes : 0 800 235 236<br/>Ailleurs : services d'urgence de ton pays (112 dans l'Union européenne).</div>
-<div class="flinks" data-i="s.foot.2"><a href="#photos">Vérifier mes photos</a><a href="#apropos">Qui sommes-nous</a><a href="#confidentialite">Confidentialité</a><a href="#plateformes">Plateformes</a><a href="#soignants">Soignants</a></div>
+<div class="flinks" data-i="s.foot.2"><a href="#photos">Vérifier mes photos</a><a href="#apropos">Qui sommes-nous</a><a href="#confidentialite">Confidentialité</a><a href="#plateformes">Plateformes</a><a href="#soignants">Soignants</a><a href="#webmaster" data-i="s.foot.wm">Héberger une copie</a></div>
 </div>
 <p class="wrapw small" data-i="s.foot.3">Initiative bénévole, sans publicité ni pistage.</p>
+<p class="wrapw small hide" id="mirrorNote" data-nobrand=""></p>
 </footer>
-<script src="i18n.js"></script>
-<script src="api.js"></script>
-<script>
-{
-const S={step:0,answers:{},coerc:{},self:{},sent:null};
-const t=(k,v)=>window.t?window.t(k,v):k;
-const eur=n=>Math.round(n).toLocaleString(document.documentElement.lang||'fr')+' €';
-const radios=(name,codes,store,extra='')=>codes.map(c=>`<label><input type="radio" name="${name}" value="${c}" ${extra} ${store[name]===c?'checked':''}>${t('p.a.'+c)}</label>`).join('');
-const STEP_NAMES=['Bienvenue','Ce qui reste en ligne',"L'argent réel",'Ta vie après','Ton choix ?','Faire le point',"Parler à quelqu'un"];
-const STEPS=[
-{h:()=>`${t('p.0.body')}
-<div class="q"><p>${t('p.0.q')}</p><div class="opts">${radios('age',['yes','no'],S.answers)}</div></div>
-<div id="minor" class="alert ${S.answers.age==='no'?'':'hide'}">${t('p.0.minor')}</div>`},
-{h:()=>`${t('p.1.body')}
-<div class="q"><p>${t('p.1.q')}</p><div class="opts">${radios('q1',['fine','hard','dunno'],S.answers)}</div></div>`},
-{h:()=>`${t('p.2.intro')}
-<div class="calc"><div>
-<label class="f" for="rv">${t('p.2.label')}</label>
-<input type="range" id="rv" min="100" max="5000" step="50" value="${S.answers.rv||800}">
-<div class="rows" id="rows" style="margin-top:12px"></div></div>
-<div class="page" style="background:var(--bg);animation:none"><div class="kicker">${t('p.2.left')}</div><div class="big" id="net"></div><p style="color:var(--soft);margin-top:10px;font-size:15px">${t('p.2.perMonth')}</p></div>
-</div>
-<div class="note">${t('p.2.note')}</div>`},
-{h:()=>`${t('p.3.body')}
-<div class="q"><p>${t('p.3.q')}</p><div class="opts">${radios('q3',['yes','maybe','no'],S.answers)}</div></div>`},
-{h:()=>`${t('p.4.intro')}
-${['c1','c2','c3','c4','c5'].map(id=>`<div class="q"><p>${t('p.4.'+id)}</p><div class="opts">${radios(id,['yes','no'],S.coerc,'data-c="1"')}</div></div>`).join('')}
-<div id="coAlert" class="alert hide">${t('p.4.alert')}</div>`},
-{h:()=>`${t('p.5.intro')}
-${['s1','s2','s3','s4'].map(id=>`<label class="f" for="${id}">${t('p.5.'+id)}</label><input type="range" id="${id}" data-s="1" min="0" max="10" value="${S.self[id]??5}"><div style="display:flex;justify-content:space-between;color:var(--soft);font-size:14px"><span>${t('p.5.'+id+'a')}</span><span>${t('p.5.'+id+'b')}</span></div>`).join('')}
-<div class="res" id="selfRes"></div>`},
-{h:()=>S.sent?t('p.6.sent',{code:S.sent}):`${t('p.6.intro')}
-<form id="reqF">
-<label class="f" for="rp">${t('p.6.pseudo')}</label><input id="rp" required placeholder="${t('p.6.pseudoPh')}" maxlength="30">
-<label class="f" for="rc">${t('p.6.how')}</label>
-<select id="rc"><option value="email">E-mail</option><option value="sms">SMS</option></select>
-<input id="rcv" required style="margin-top:8px" placeholder="${t('p.6.contactPh')}" maxlength="120">
-<label class="f" for="rv2">${t('p.6.city')}</label><input id="rv2" maxlength="60" placeholder="${t('p.6.cityPh')}">
-<label class="f" for="rw">${t('p.6.when')}</label>
-<select id="rw"><option value="day">${t('p.6.whenDay')}</option><option value="eve">${t('p.6.whenEve')}</option><option value="any">${t('p.6.whenAny')}</option></select>
-<label class="f" for="rm">${t('p.6.msg')}</label><textarea id="rm" rows="3" maxlength="600"></textarea>
-<div class="nav"><span style="color:var(--soft);font-size:14px">${t('p.6.only')}</span><button class="main" type="submit">${t('p.6.submit')}</button></div>
-</form>
-<div class="note">${t('p.6.other')}</div>`}
-];
-
-/* ---- user side ---- */
-const pg=document.getElementById('pg'),dots=document.getElementById('dots');
-function renderF(){
-  const st=STEPS[S.step];
-  dots.innerHTML=STEPS.map((x,i)=>`<button aria-label="${t('p.name.'+i)}" class="${i===S.step?'on':i<S.step?'done':''}" data-step="${i}"></button>`).join('');
-  pg.innerHTML=`<div class="kicker">${S.step?t('p.stepOf',{a:S.step,b:STEPS.length-1}):t('p.space')}</div>${st.h()}
-  <div class="nav"><div>${S.step?'<button id="prev">'+t('p.back')+'</button>':''}</div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="exit" id="exit">${t('p.exit')}</button>${S.step<STEPS.length-1?'<button class="main" id="next">'+t('p.next')+'</button>':''}</div></div>`;
-  if(S.step===2)calc();
-  if(S.step===4)coerc();
-  if(S.step===5)selfRes();
-}
-document.addEventListener('langchange',()=>{if(window.__booted){renderF();if(location.hash==='#dons')renderAssos()}});
-function calc(){
-  const b=+document.getElementById('rv').value;S.answers.rv=b;
-  const plat=b*.2,cot=(b-plat)*.25,net=b-plat-cot;
-  document.getElementById('rows').innerHTML=[[t('p.2.r1'),eur(b)],[t('p.2.r2'),'− '+eur(plat)],[t('p.2.r3'),'− '+eur(cot)]].map(r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
-  document.getElementById('net').textContent=eur(net);
-}
-function coerc(){document.getElementById('coAlert').classList.toggle('hide',!Object.values(S.coerc).includes('yes'))}
-function selfRes(){
-  const g=k=>+(S.self[k]??5),out=[];
-  ['s1','s2','s3','s4'].forEach(k=>{if(g(k)<5)out.push(k)});
-  if(!out.length)out.push('ok');
-  document.getElementById('selfRes').innerHTML=out.map(k=>`<div><b>${t('p.5.r.'+k)}</b><span>${t('p.5.r.'+k+'S')}</span></div>`).join('')+`<p style="color:var(--soft);font-size:14px;margin:4px 0 0">${t('p.5.private')}</p>`;
-}
-pg.addEventListener('click',e=>{
-  if(e.target.id==='next'){S.step++;renderF();scrollTo(0,0)}
-  if(e.target.id==='prev'){S.step--;renderF();scrollTo(0,0)}
-  if(e.target.id==='exit'){location.replace('https://www.google.com/search?q=m%C3%A9t%C3%A9o')}
-});
-dots.addEventListener('click',e=>{const i=e.target.dataset.step;if(i!==undefined){S.step=+i;renderF()}});
-pg.addEventListener('change',e=>{
-  const el=e.target;
-  if(el.name==='age'){S.answers.age=el.value;document.getElementById('minor').classList.toggle('hide',el.value!=='no')}
-  else if(el.dataset.c){S.coerc[el.name]=el.value;coerc()}
-  else if(el.type==='radio')S.answers[el.name]=el.value;
-});
-pg.addEventListener('input',e=>{
-  if(e.target.id==='rv')calc();
-  if(e.target.dataset.s){S.self[e.target.id]=+e.target.value;selfRes()}
-});
-pg.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
-  const v=id=>document.getElementById(id).value.trim();
-  try{
-    const r=await fetch('/api/v1/appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pseudo:v('rp')||'—',contact_type:v('rc'),contact:v('rcv'),when:v('rw'),city:v('rv2'),message:v('rm'),lang:document.documentElement.lang})});
-    if(!r.ok)throw new Error(r.status);
-    S.sent=(await r.json()).code;renderF();
-  }catch(err){btn.disabled=false;let m=document.getElementById('aptErr');if(!m){m=document.createElement('p');m.id='aptErr';m.className='alert';e.target.appendChild(m)}const st=String(err.message);m.textContent=t(st==='429'?'p.6.limit':(st==='400'||st==='422')?'p.6.bad':'p.6.err')}
-});
-
-/* ---- doctor side ---- */
-const REQ=[
-{id:'AVC-7K2P',pseudo:'Léa',canal:"Message dans l'application",quand:'En semaine, en fin de journée',msg:"J'ai déjà commencé il y a deux mois et je n'arrive plus à dormir à cause des messages. Je voudrais en parler.",recu:'Hier, 21 h 40',neu:true,etat:'Nouvelle'},
-{id:'AVC-3MXD',pseudo:'M.',canal:'SMS',quand:'Peu importe',msg:"Mon copain insiste pour que j'ouvre un compte. Je ne sais pas quoi faire.",recu:'Mardi, 14 h 05',neu:false,etat:'Rendez-vous fixé'},
-{id:'AVC-9QTA',pseudo:'Sarah',canal:'E-mail',quand:'En semaine, en journée',msg:'(pas de message)',recu:'Lundi, 10 h 12',neu:false,etat:'Répondue'}];
-let sel=REQ[0].id;
-const ANS=["Bonjour, merci pour votre message. Je vous propose un rendez-vous jeudi à 17 h 30, au cabinet ou en téléconsultation. Répondez simplement avec le format qui vous convient.","Bonjour, j'ai bien reçu votre demande. Pouvez-vous me dire quels jours vous arrangent la semaine prochaine ?"];
-function renderInbox(){
-  document.getElementById('list').innerHTML=REQ.map(r=>`<button class="req ${r.id===sel?'on':''}" data-r="${r.id}"><span class="tag ${r.neu?'new':''}">${r.etat}</span><span class="tag">${r.id}</span><div style="margin-top:8px"><b>${esc(r.pseudo)}</b> · <span style="color:var(--soft);font-size:14px">${r.recu}</span></div></button>`).join('');
-  const r=REQ.find(x=>x.id===sel);
-  document.getElementById('detail').innerHTML=`<div class="kicker">Demande ${r.id}</div><h3>${esc(r.pseudo)}</h3>
-  <div class="rows"><div><span>Réponse souhaitée par</span><span>${r.canal}</span></div><div><span>Disponibilités</span><span style="white-space:normal;text-align:right">${r.quand}</span></div><div><span>Reçue</span><span>${r.recu}</span></div></div>
-  <p style="margin-top:14px"><b>Son message</b><br>${esc(r.msg)}</p>
-  <label class="f" for="rep">Votre réponse</label><textarea id="rep" rows="4"></textarea>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${ANS.map((a,i)=>`<button data-a="${i}" style="font-size:14px">Modèle ${i+1}</button>`).join('')}</div>
-  <div class="nav"><span id="repMsg" class="ok"></span><button class="main" id="send">Envoyer (démo)</button></div>`;
-}
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){sel=b.dataset.r;renderInbox()}});
-document.getElementById('detail').addEventListener('click',e=>{
-  if(e.target.dataset.a!==undefined)document.getElementById('rep').value=ANS[e.target.dataset.a];
-  if(e.target.id==='send'){const r=REQ.find(x=>x.id===sel);if(!document.getElementById('rep').value.trim())return;r.etat='Répondue';r.neu=false;renderInbox();document.getElementById('repMsg').textContent='Réponse enregistrée (démo, rien n\'est envoyé).'}
-});
-
-const days=['Lun','Mar','Mer','Jeu','Ven'],hours=['9 h','11 h','14 h','16 h','17 h 30'];
-const open=new Set(['Jeu-17 h 30','Mar-14 h','Ven-11 h']);
-function renderSlots(){
-  document.getElementById('slotGrid').innerHTML=days.map(d=>`<div class="h">${d}</div>`).join('')+hours.map(h=>days.map(d=>`<button class="${open.has(d+'-'+h)?'on':''}" data-s="${d}-${h}">${h}</button>`).join('')).join('');
-  document.getElementById('slotCount').textContent=open.size+' créneau'+(open.size>1?'x':'')+' ouvert'+(open.size>1?'s':'')+' cette semaine.';
-}
-document.getElementById('slotGrid').addEventListener('click',e=>{const k=e.target.dataset.s;if(!k)return;open.has(k)?open.delete(k):open.add(k);renderSlots()});
-
-document.getElementById('joinF').addEventListener('submit',async e=>{e.preventDefault();
-  const v=id=>document.getElementById(id).value.trim(),o=document.getElementById('joinOk'),b=e.target.querySelector('button[type=submit]');b.disabled=true;
-  try{const r=await fetch('/api/v1/doctors',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('jn'),profession:v('jp'),rpps:v('jr'),email:v('je'),city:v('jv'),hours:+v('jh')||1,note:v('jm')})});
-    if(!r.ok)throw new Error(r.status);o.innerHTML=t('s.join.sent',{n:esc(v('jn'))});e.target.reset()}
-  catch(err){b.disabled=false;const st=String(err.message);o.innerHTML=t((st==='400'||st==='422')?'s.join.bad':st==='429'?'s.join.limit':'s.join.err')}
-  o.classList.remove('hide')});
-
-/* ---- donate: verified associations, own donation pages, random order ---- */
-const ASSOS=[
- {n:'Fondation des Femmes',c:'FR',u:'https://www.helloasso.com/associations/fondation-des-femmes',k:'d.a.fdf'},
- {n:'Association e-Enfance / 3018',c:'FR',u:'https://e-enfance.org/en/work-with-us/make-a-donation/',k:'d.a.ee'},
- {n:'Mouvement du Nid',c:'FR',u:'https://www.helloasso.com/associations/mouvement-du-nid-france',k:'d.a.nid'},
- {n:'Revenge Porn Helpline (SWGfL)',c:'UK',u:'https://revengepornhelpline.org.uk/donate/',k:'d.a.rph'},
- {n:'HateAid',c:'DE',u:'https://hateaid.org/en/donate/',k:'d.a.ha'},
- {n:'Cyber Civil Rights Initiative',c:'US',u:'https://cybercivilrights.org/donate',k:'d.a.ccri'}];
-function renderAssos(){const a=ASSOS.slice();for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
-  document.getElementById('assoList').innerHTML=a.map(x=>`<div class="asso"><div><b>${x.n}</b> <span class="tag">${x.c}</span><p>${t(x.k)}</p></div><a class="btn main" href="${x.u}" target="_blank" rel="noopener noreferrer">${t('d.btn')}</a></div>`).join('')}
-
-/* ---- homepage: real numbers from the server ---- */
-async function loadStats(){
-  try{const r=await fetch('/api/v1/stats');if(!r.ok)throw 0;const s=await r.json();
-    const f=n=>Number(n).toLocaleString(document.documentElement.lang);
-    document.getElementById('kChecks').textContent=f(s.total_checks);document.getElementById('kLikely').textContent=f(s.total_likely);document.getElementById('kApts').textContent=f(s.appointments);
-    const max=Math.max(1,...s.days.map(d=>d.checks)),w=300/s.days.length;
-    document.getElementById('statsChart').innerHTML=s.days.map((d,i)=>{const h=Math.round(80*d.checks/max),hl=Math.round(80*d.likely/max);
-      return `<g><title>${d.day} : ${d.checks}</title><rect x="${(i*w+1).toFixed(1)}" y="${88-h}" width="${(w-2).toFixed(1)}" height="${Math.max(h,1)}" rx="1.5" fill="${h?'#f1c4c7':'#f3e3e4'}"/>${hl?`<rect x="${(i*w+1).toFixed(1)}" y="${88-hl}" width="${(w-2).toFixed(1)}" height="${hl}" rx="1.5" fill="#d7262e"/>`:''}</g>`}).join('');
-    document.getElementById('statsNone').classList.toggle('hide',s.total_checks>0);document.querySelector('.hstats').classList.toggle('empty',s.total_checks===0);
-  }catch(_){document.getElementById('statsNone').classList.remove('hide');document.querySelector('.hstats').classList.add('empty')}}
-document.getElementById('qexit').addEventListener('click',()=>{try{sessionStorage.clear()}catch(_){}location.replace('https://www.google.com/search?q=m%C3%A9t%C3%A9o')});
-(()=>{const b=document.getElementById('menubtn'),n=document.getElementById('sitenav');
-  b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
-  n.addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
-document.getElementById('homeFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;window.__homeFile=f;e.target.value='';location.hash='#outils'});
-
-const REV={};
-document.getElementById('revList').innerHTML=STEP_NAMES.map((s,i)=>`<label class="f" for="rv${i}">${i?('Étape '+i+' · '):''}${s}</label><textarea id="rv${i}" data-v="${i}" rows="2" placeholder="Votre remarque"></textarea>`).join('')+`<label class="f" for="rvG">Remarques générales (côté médecin, fonctionnement, sécurité)</label><textarea id="rvG" data-v="g" rows="3"></textarea>`;
-document.getElementById('revList').addEventListener('input',e=>{REV[e.target.dataset.v]=e.target.value});
-document.getElementById('copyRev').addEventListener('click',async()=>{
-  const txt=['Remarques sur la démo « I’m Still Mine »',...STEP_NAMES.map((s,i)=>REV[i]?`- ${s} : ${REV[i]}`:''),REV.g?`- Général : ${REV.g}`:''].filter(Boolean).join('\n');
-  const m=document.getElementById('copyMsg');
-  try{await navigator.clipboard.writeText(txt);m.textContent='Copié. Collez-le dans un e-mail ou un SMS.'}catch(_){m.textContent='Copie impossible ici : sélectionnez le texte à la main.'}
-});
-
-document.querySelector('#v-medecin .tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(!t)return;
-  document.querySelectorAll('#v-medecin .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  ['inbox','slots','review'].forEach(x=>document.getElementById('t-'+x).classList.toggle('hide',x!==t))});
-
-/* ---- routing ---- */
-const VIEWS=['accueil','parcours','photos','outils','apropos','plateformes','soignants','medecin','confidentialite','dons'];
-function route(){let v=location.hash.slice(1).split('?')[0];if(!VIEWS.includes(v))v='accueil';
-  VIEWS.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
-  document.querySelectorAll('nav.site a').forEach(a=>{a.classList.toggle('on',a.dataset.n===v);if(a.dataset.n===v){const n=a.parentNode;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}});
-  if(v==='medecin')renderInbox();
-  if(v==='accueil')loadStats();
-  if(v==='dons')renderAssos();
-  if(v==='outils'){if(window.initOutils)window.initOutils();else{const sc=document.createElement('script');sc.src='outils.js';sc.onload=()=>window.initOutils();document.body.appendChild(sc)}}
-  scrollTo(0,0);
-  if(v==='apropos'&&location.hash.includes('?chiffres')){const el=document.getElementById('chiffres');if(el)el.scrollIntoView()}}
-document.getElementById('copySnip').addEventListener('click',async()=>{const m=document.getElementById('snipMsg');
-  try{await navigator.clipboard.writeText(document.querySelector('#snip code').textContent);m.textContent=t('s.copied')}catch(_){m.textContent=t('s.copyFail')}});
-
-/* figures panel: each number has its source and limits in #apropos ("chiffres"). Nothing here is estimated by us
-   except the monthly average, which is a division of two published numbers. */
-const FIGS=[
- {k:'regret',t:1,unk:1,of:100,n:0,u:'#apropos?chiffres'},
- {k:'work',of:100,n:82,u:'https://www.beyond-the-gaze.com/wp-content/uploads/2018/01/BtGbriefingsummaryoverview.pdf'},
- {k:'harass',of:100,n:81,u:'https://www.beyond-the-gaze.com/wp-content/uploads/2018/01/BtGbriefingsummaryoverview.pdf'},
- {k:'active',about:1,of:100,n:50,u:'https://find-and-update.company-information.service.gov.uk/company/10354575/filing-history'},
- {k:'million',about:1,of:1000,n:1,at:487,u:'https://find-and-update.company-information.service.gov.uk/company/10354575/filing-history'},
- {k:'share',of:100,n:23,u:'https://doi.org/10.1071/SH15240'},
- {k:'removal',of:100,n:90,u:'https://swgfl.org.uk/assets/documents/revenge-porn-helpline-2025.pdf'}];
-const FIG={i:0};
-function figDots(f){const big=f.of===1000,cols=big?50:20,rows=f.of/cols,px=320/cols,r=big?2.2:5.4;let o='';
-  for(let i=0;i<f.of;i++){const on=f.at!==undefined?i===f.at:i<f.n;
-    o+=`<circle cx="${((i%cols)*px+px/2).toFixed(1)}" cy="${(((i/cols)|0)*px+px/2).toFixed(1)}" r="${r}"${on?' class="on"':''}/>`}
-  return `<svg class="figdots${f.unk?' unk':''}" viewBox="0 0 320 ${(rows*px).toFixed(0)}" aria-hidden="true">${o}</svg>`}
-function figsRender(){const st=document.getElementById('figStack');if(!st||!window.t)return;
-  st.innerHTML=FIGS.map(f=>`<article class="fig"><p class="figq">${t('f.'+f.k+'.q')}</p><p class="figbig${f.t?' t':''}">${f.about?'<small>'+t('f.about')+'</small>':''}${t('f.'+f.k+'.big')}</p>${figDots(f)}<p class="figtxt">${t('f.'+f.k+'.txt')}</p><p class="figsrc">${t('f.src')} <a href="${f.u}"${f.u[0]==='#'?'':' target="_blank" rel="noopener noreferrer"'}>${t('f.'+f.k+'.src')}</a></p></article>`).join('');
-  document.getElementById('figTicks').innerHTML=FIGS.map(()=>'<i></i>').join('');
-  document.getElementById('figRange').max=FIGS.length;
-  document.getElementById('figPrev').setAttribute('aria-label',t('f.prev'));document.getElementById('figNext').setAttribute('aria-label',t('f.next'));
-  figsShow(FIG.i,true)}
-function figsShow(i,quiet){i=Math.max(0,Math.min(FIGS.length-1,i));FIG.i=i;const f=FIGS[i],txt=k=>t('f.'+f.k+'.'+k).replace(/<[^>]+>/g,'');
-  document.querySelectorAll('#figStack .fig').forEach((el,j)=>{el.classList.toggle('on',j===i);el.setAttribute('aria-hidden',j===i?'false':'true')});
-  const r=document.getElementById('figRange');r.value=i+1;r.setAttribute('aria-valuetext',t('f.pos',{a:i+1,b:FIGS.length})+'. '+txt('q'));
-  document.getElementById('figPos').textContent=(i+1)+' / '+FIGS.length;
-  document.getElementById('figPrev').disabled=i===0;document.getElementById('figNext').disabled=i===FIGS.length-1;
-  if(!quiet)document.getElementById('figLive').textContent=txt('q')+' '+(f.about?t('f.about')+' ':'')+txt('big')+' '+txt('txt')}
-(()=>{const r=document.getElementById('figRange'),st=document.getElementById('figStack');if(!r)return;
-  r.addEventListener('input',()=>figsShow(r.value-1));
-  document.getElementById('figPrev').addEventListener('click',()=>figsShow(FIG.i-1));
-  document.getElementById('figNext').addEventListener('click',()=>figsShow(FIG.i+1));
-  let x0=null,y0=0;
-  st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  st.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-    if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){const rtl=document.documentElement.dir==='rtl';figsShow(FIG.i+((dx<0)!==rtl?1:-1))}},{passive:true});
-  document.addEventListener('langchange',figsRender);figsRender()})();
-(()=>{const d=document.querySelector('.rdemo');if(!d)return;
- if(!('IntersectionObserver' in window)){d.classList.add('on');return}
- const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){d.classList.add('on');io.disconnect()}},{threshold:.4});io.observe(d)})();
-addEventListener('hashchange',route);
-renderSlots();
-(window.i18nReady||Promise.resolve()).then(()=>{window.__booted=true;renderF();route()});
-}
-</script>
 </body>
 </html>
