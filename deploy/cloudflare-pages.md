@@ -92,8 +92,9 @@ Point it at the API the same way as for Cloudflare Pages (above).
 ## What a mirror must not change
 
 - Keep `IMSM_HEATMAPS = false` (detailed beta heat maps would help someone tune fakes).
-- Keep the footer line "Based on the free I'm Still Mine project" (`showMirrorNotice: true`) unless
-  you are imstillmine.com itself.
+- Turn on the footer line "Based on the free I'm Still Mine project": in `site/config.js` set
+  `showMirrorNotice: true` (the repository has `false`, because that file is imstillmine.com's own).
+  `install.sh` and `make-static-zip.sh` do it for you.
 
 ## If the security headers are missing
 

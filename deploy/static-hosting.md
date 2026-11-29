@@ -64,7 +64,8 @@ else on your server: no package, no existing config, no reload.
 ## What a mirror must not change
 
 - Keep `IMSM_HEATMAPS = false`. The detailed beta heat maps would help someone tune fakes.
-- Keep the footer line "Based on the free I'm Still Mine project" (`showMirrorNotice: true`) unless
-  you are imstillmine.com itself.
+- Turn on the footer line "Based on the free I'm Still Mine project": in `site/config.js` set
+  `showMirrorNotice: true` (the repository has `false`, because that file is imstillmine.com's own).
+  `install.sh` and `make-static-zip.sh` do it for you.
 - Do not add analytics, pixels or tracking scripts: the CSP forbids third-party connections, and
   the whole project promises no audience measurement.
