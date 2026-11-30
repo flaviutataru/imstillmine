@@ -119,7 +119,8 @@ function verdict(d){
   if(d<0.6)  return {cls:'mid',k:'o.v1.mid',t:t('o.v1.mid'),s:t('o.v1.midS')};
   return {cls:'lo',k:'o.v1.lo',t:t('o.v1.lo'),s:t('o.v1.loS')};
 }
-const simPct=d=>Math.round(Math.max(0,Math.min(1,1-d/1.2))*100);
+/* No percentage is shown: a rescaled distance read like a probability ("59 %" for a real photo of oneself, 30/11/2026).
+   The result is the sentence + the confidence level; the raw distance stays in the small engine table. */
 
 /* ======================= OUTIL 1 ======================= */
 async function startCam(){
@@ -232,14 +233,11 @@ async function checkSuspect(e){
   if(run!==T.run1)return;
   const useArc=rows.every(o=>o.c!==null);
   rows.sort((a,b)=>useArc?b.c-a.c:a.d-b.d);
-  const pctOf=o=>useArc?Math.round(Math.max(0,Math.min(1,o.c))*100):simPct(o.d);
-  rows.forEach((o,i)=>{const b=o.r.detection.box;x.lineWidth=3;x.strokeStyle=i===0?'#d9503c':'#9ab';x.strokeRect(b.x*k,b.y*k,b.width*k,b.height*k);
-    x.fillStyle=i===0?'#d9503c':'#9ab';x.font='bold 15px DM Sans, sans-serif';x.fillText(pctOf(o)+' %',b.x*k+4,Math.max(16,b.y*k-6))});
+  rows.forEach((o,i)=>{const b=o.r.detection.box;x.lineWidth=3;x.strokeStyle=i===0?'#d9503c':'#9ab';x.strokeRect(b.x*k,b.y*k,b.width*k,b.height*k)});
   const best=rows[0],faV=verdict(best.d),arcV=useArc?arcVerdict(best.c):null,v=arcV||faV;
   const conf=confidence(best.r.detection.box.width,faV.cls,arcV&&arcV.cls,weak);
-  T.match={file,lk:v.k,pts:best.r.landmarks.positions.map(q=>({x:q.x,y:q.y})),iw:img.naturalWidth,ih:img.naturalHeight,d:best.d,c:useArc?best.c:null,n:res.length,pct:pctOf(best),label:v.t,refFrom:T.refFrom,conf:conf.lvl,nRef:T.refFrom==='live'?0:T.refs.length};
-  $('matchOut').innerHTML=`<div class="vcard ${v.cls}"><div class="big">${pctOf(best)} %</div><b>${v.t}</b><span>${v.s}</span>
-   <div class="meter"><i style="width:${pctOf(best)}%"></i></div>
+  T.match={file,lk:v.k,pts:best.r.landmarks.positions.map(q=>({x:q.x,y:q.y})),iw:img.naturalWidth,ih:img.naturalHeight,d:best.d,c:useArc?best.c:null,n:res.length,label:v.t,refFrom:T.refFrom,conf:conf.lvl,nRef:T.refFrom==='live'?0:T.refs.length};
+  $('matchOut').innerHTML=`<div class="vcard ${v.cls}"><b>${v.t}</b><span>${v.s}</span>
    <p class="conf ${conf.lvl}"><b>${t('o.conf.label')} : ${t('o.conf.'+conf.lvl)}</b> · ${conf.why}</p>
    <table class="eng"><tr><td>${t('o.eng.arc')}</td><td>${useArc?t('o.eng.cos',{c:best.c.toFixed(3)})+' → '+arcV.t:t('o.eng.off')}</td></tr>
    <tr><td>${t('o.eng.fa')}</td><td>${t('o.eng.dist',{d:best.d.toFixed(3)})} → ${faV.t}</td></tr></table>
@@ -418,7 +416,7 @@ function buildReport(){
   tt('o.r.dims',{v:T.img2?T.img2.naturalWidth+' x '+T.img2.naturalHeight:'?'}),'SHA-256 : '+T.hash,
   tt('o.r.url',{v:$('evUrl').value||'—'}),tt('o.r.seen',{v:$('evDate').value||'—'}),'',
   tt('o.r.cmp'),
-  M?tt('o.r.cmpRes2',{p:M.pct,l:tt(M.lk),c:M.c!==null?M.c.toFixed(3):'—',d:M.d.toFixed(3),n:M.n,conf:tt('o.conf.'+M.conf),r:M.refFrom==='live'?tt('o.r.live'):tt('o.r.uploadN',{n:M.nRef})}):tt('o.r.none'),'',
+  M?tt('o.r.cmpRes2',{l:tt(M.lk),c:M.c!==null?M.c.toFixed(3):'—',d:M.d.toFixed(3),n:M.n,conf:tt('o.conf.'+M.conf),r:M.refFrom==='live'?tt('o.r.live'):tt('o.r.uploadN',{n:M.nRef})}):tt('o.r.none'),'',
   tt('o.r.sig'),...(T.signals||[]).map(s=>`[${tt('o.lv.'+s.l)}] ${s.t}`),'',
   tt('o.r.body'),...(diffs.length?diffs:[tt('o.r.none')]),'',
   tt('o.r.notes',{v:$('evNotes').value||'—'}),'',tt('o.r.limits'),tt('o.r.where')];
