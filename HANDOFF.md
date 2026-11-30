@@ -41,5 +41,5 @@ cd site && python3 -m http.server 8000   # puis http://localhost:8000
 
 ## Prochaines étapes
 1. **E-mail** : configurer le serveur SMTP (identifiants par fichier ou variables d'environnement, jamais dans le chat), puis tester : déblocage par e-mail (le lien doit permettre une 6e vérification), candidature médecin, demande de rendez-vous.
-2. Petit ménage possible : la CSP autorise encore `https://api.imstillmine.com` dans `connect-src` (sans effet tant que l'API est sur la même origine). À garder si un sous-domaine API est prévu ; sinon retirer partout en même temps (`<meta>` de `index.html`, `site/_headers`, `docs/nginx.conf`).
+2. CSP : `connect-src 'self'` partout depuis le 30/11 (`<meta>` de `index.html`, `site/_headers`, `docs/nginx.conf`), le site et l'API étant sur la même origine. Si l'API passe un jour sur un sous-domaine, ajouter son origine aux trois en même temps. Les copies miroirs ne sont pas concernées : `install.sh` et `deploy/make-static-zip.sh` réécrivent `connect-src` selon `--api-base`.
 3. Les évolutions de l'analyse se font **uniquement** dans le dépôt privé (voir son HANDOFF) ; rien ne change ici.
