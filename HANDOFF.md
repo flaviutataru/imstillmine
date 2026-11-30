@@ -1,6 +1,6 @@
 # HANDOFF — I'm Still Mine (dépôt public)
 
-*Mis à jour le 29 novembre 2026.*
+*Mis à jour le 30 novembre 2026.*
 
 ## Ce qu'est le projet
 Site gratuit, pro bono, sans publicité, pour les personnes — **femmes et hommes** — qui :
@@ -30,12 +30,16 @@ cd site && python3 -m http.server 8000   # puis http://localhost:8000
 ```
 (Il n'y a pas de build. L'API étant absente en local, les outils serveur affichent « service indisponible » — c'est géré.)
 
-## Mettre en ligne
-Voir **`deploy/cloudflare-pages.md`** (étapes navigateur, zéro build, dossier de sortie = `site/`).
-- Quand l'API est en ligne : dans `site/config.js`, mettre `IMSM_API_BASE = "https://api.imstillmine.com"`, vérifier que la CSP (`connect-src`, dans le `<meta>` de `index.html` et dans `docs/nginx.conf`/`_headers`) autorise cette origine, puis commit + push.
+## En ligne (depuis le 29 novembre 2026)
+- **https://imstillmine.com** : site complet + API sur **le même serveur** (Hetzner, Ubuntu 26.04, installeur du dépôt privé en mode `full`). Cloudflare ne sert que de DNS (nuage **gris**, « DNS only ») : le serveur a son propre certificat HTTPS et l'image envoyée ne passe que par notre serveur.
+- `site/config.js` : `IMSM_API_BASE = ''` (même origine), `showMirrorNotice: false`. Pas de Cloudflare Pages ni de sous-domaine `api.` pour l'instant (`deploy/cloudflare-pages.md` reste valable pour les copies miroirs).
+- Mise à jour du site : commit + push ici, puis `sudo imsm update` sur le serveur (toujours expliquer et attendre l'accord avant d'agir sur le serveur).
+
+## Tests réels faits
+- 29/11 : vérification d'une image découpée en morceaux mélangés → réponse en ~3,7 s ; second envoi immédiat refusé (`429 wait`, écart de 30 s).
+- 30/11 : limite par jour : 5 vérifications acceptées par adresse IP, la suivante refusée (`429 ip_day`, avec l'offre de déblocage par e-mail). Le compteur repart à minuit UTC.
 
 ## Prochaines étapes
-1. Déployer ce site sur Cloudflare Pages (branche `main`).
-2. Déployer l'API (voir le HANDOFF du dépôt privé) sur `api.imstillmine.com`.
-3. Pointer `config.js` sur l'API, enregistrer l'origine du site comme miroir approuvé côté API (CORS).
-4. Test de bout en bout en réel.
+1. **E-mail** : configurer le serveur SMTP (identifiants par fichier ou variables d'environnement, jamais dans le chat), puis tester : déblocage par e-mail (le lien doit permettre une 6e vérification), candidature médecin, demande de rendez-vous.
+2. Petit ménage possible : la CSP autorise encore `https://api.imstillmine.com` dans `connect-src` (sans effet tant que l'API est sur la même origine). À garder si un sous-domaine API est prévu ; sinon retirer partout en même temps (`<meta>` de `index.html`, `site/_headers`, `docs/nginx.conf`).
+3. Les évolutions de l'analyse se font **uniquement** dans le dépôt privé (voir son HANDOFF) ; rien ne change ici.
