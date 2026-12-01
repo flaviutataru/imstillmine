@@ -450,7 +450,7 @@
  "w.howT": "Cum se face",
  "w.how1": "Clonează depozitul și rulează `install.sh --domain votre-domaine.org --email vous@exemple.org` (server complet) sau `install.sh --path /aide` pentru un subfolder al unui site existent.",
  "w.how2": "Fără server: `deploy/make-static-zip.sh` produce o arhivă zip gata pentru Netlify, Cloudflare Pages sau o găzduire Apache (vezi `deploy/static-hosting.md`).",
- "w.how3": "În mod implicit, copia apelează API-ul nostru (api.imstillmine.com), care răspunde doar domeniilor înregistrate. Înregistrează-l pe al tău mai jos.",
+ "w.how3": "În mod implicit, copia apelează API-ul nostru (imstillmine.com), care răspunde doar domeniilor înregistrate. Înregistrează-l pe al tău mai jos.",
  "w.regT": "Înregistrează-ți domeniul",
  "w.regIntro": "Pentru ca această copie să poată folosi API-ul nostru de verificare, spune-ne originea ei. Îți răspundem prin e-mail.",
  "w.regOrigin": "Originea site-ului tău (https://…)",

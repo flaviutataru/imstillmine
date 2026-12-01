@@ -450,7 +450,7 @@
  "w.howT": "Nasıl yapılır",
  "w.how1": "Depoyu klonlayın ve `install.sh --domain votre-domaine.org --email vous@exemple.org` komutunu çalıştırın (tam sunucu) ya da mevcut bir sitenin alt klasörü için `install.sh --path /aide` komutunu kullanın.",
  "w.how2": "Sunucu olmadan: `deploy/make-static-zip.sh`, Netlify, Cloudflare Pages veya Apache barındırma için hazır bir zip üretir (bkz. `deploy/static-hosting.md`).",
- "w.how3": "Varsayılan olarak kopya, yalnızca kayıtlı alan adlarına yanıt veren API’mizi (api.imstillmine.com) çağırır. Kendi alan adınızı aşağıdan kaydedin.",
+ "w.how3": "Varsayılan olarak kopya, yalnızca kayıtlı alan adlarına yanıt veren API’mizi (imstillmine.com) çağırır. Kendi alan adınızı aşağıdan kaydedin.",
  "w.regT": "Alan adınızı kaydedin",
  "w.regIntro": "Kopyanızın doğrulama API’mizi kullanabilmesi için bize kaynağını (origin) bildirin. Size e-posta ile yanıt veririz.",
  "w.regOrigin": "Sitenizin kaynağı (https://…)",

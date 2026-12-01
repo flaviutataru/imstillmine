@@ -450,7 +450,7 @@
  "w.howT": "如何操作",
  "w.how1": "克隆仓库并运行 `install.sh --domain votre-domaine.org --email vous@exemple.org`（完整服务器），或使用 `install.sh --path /aide` 安装到现有网站的子目录。",
  "w.how2": "无需服务器：`deploy/make-static-zip.sh` 会生成一个 zip，可直接用于 Netlify、Cloudflare Pages 或 Apache 托管（见 `deploy/static-hosting.md`）。",
- "w.how3": "默认情况下，副本会调用我们的 API（api.imstillmine.com），它只响应已注册的域名。请在下方注册你的域名。",
+ "w.how3": "默认情况下，副本会调用我们的 API（imstillmine.com），它只响应已注册的域名。请在下方注册你的域名。",
  "w.regT": "注册你的域名",
  "w.regIntro": "为了让你的副本能使用我们的核验 API，请告诉我们它的来源（origin）。我们会通过电子邮件回复你。",
  "w.regOrigin": "你网站的来源（https://…）",

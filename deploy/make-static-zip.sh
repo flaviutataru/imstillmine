@@ -3,22 +3,26 @@
 # Apache / shared hosting such as o2switch (.htaccess). Both files carry the same security headers as
 # docs/nginx.conf. No token, no private code: only the public site/ folder.
 #
-# Usage: deploy/make-static-zip.sh [--api-base https://api.example.org] [--out imstillmine-site.zip] [--with-ort]
+# Usage: deploy/make-static-zip.sh [--api-base https://imstillmine.com | --same-origin] [--out imstillmine-site.zip] [--with-ort]
+#   --api-base defaults to https://imstillmine.com (site and API share that origin, API under /api/v1/). It only
+#   answers origins registered with us and approved: see README.md, "For webmasters".
+#   --same-origin: the page calls /api/v1/... on the host that serves it (you provide that API yourself).
 set -euo pipefail
-API_BASE="" OUT="imstillmine-site.zip" WITH_ORT=0
+API_BASE="https://imstillmine.com" OUT="imstillmine-site.zip" WITH_ORT=0
 die() { printf 'make-static-zip.sh: %s\n' "$*" >&2; exit 1; }
 while [ $# -gt 0 ]; do
   case "$1" in
     --api-base) API_BASE="${2:-}"; shift 2 ;;
+    --same-origin) API_BASE=""; shift ;;
     --out)      OUT="${2:-}"; shift 2 ;;
     --with-ort) WITH_ORT=1; shift ;;
-    -h|--help)  sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) die "unknown option: $1" ;;
   esac
 done
 API_BASE="${API_BASE%/}"
 if [ -n "$API_BASE" ]; then
-  [[ "$API_BASE" =~ ^https://[a-z0-9.-]+(:[0-9]{1,5})?$ ]] || die "--api-base must be an origin like https://api.example.org"
+  [[ "$API_BASE" =~ ^https://[a-z0-9.-]+(:[0-9]{1,5})?$ ]] || die "--api-base must be an origin like https://imstillmine.com (https, no path)"
 fi
 command -v zip >/dev/null 2>&1 || die "zip is required (apt install zip)"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -85,4 +89,9 @@ EOF
 rm -f "$OUT"
 (cd "$D" && zip -qr -X "$OUT" . -x '.git*')
 printf 'Wrote %s\n' "$OUT"
-[ -n "$API_BASE" ] || printf 'Note: same-origin API: the page calls /api/v1/... on the host that serves it. Provide it, or rebuild with --api-base.\n'
+if [ -n "$API_BASE" ]; then
+  printf "API: %s (connect-src allows it). It must accept your site's origin (CORS): for https://imstillmine.com,\n" "$API_BASE"
+  printf '     register that origin on https://imstillmine.com/#webmaster first (README.md, "For webmasters").\n'
+else
+  printf 'Note: same-origin API: the page calls /api/v1/... on the host that serves it. Provide it, or rebuild without --same-origin.\n'
+fi

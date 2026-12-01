@@ -450,7 +450,7 @@
  "w.howT": "やり方",
  "w.how1": "リポジトリをクローンして `install.sh --domain votre-domaine.org --email vous@exemple.org`（フルサーバー）を実行するか、既存サイトのサブフォルダー向けに `install.sh --path /aide` を実行します。",
  "w.how2": "サーバーなしの場合：`deploy/make-static-zip.sh` が Netlify、Cloudflare Pages、Apache ホスティング向けの zip を生成します（`deploy/static-hosting.md` を参照）。",
- "w.how3": "既定では、コピーは私たちの API（api.imstillmine.com）を呼び出します。これは登録済みのドメインにしか応答しません。下であなたのドメインを登録してください。",
+ "w.how3": "既定では、コピーは私たちの API（imstillmine.com）を呼び出します。これは登録済みのドメインにしか応答しません。下であなたのドメインを登録してください。",
  "w.regT": "あなたのドメインを登録する",
  "w.regIntro": "あなたのコピーが私たちの確認用 API を使えるように、その origin を教えてください。メールでお返事します。",
  "w.regOrigin": "あなたのサイトの origin（https://…）",

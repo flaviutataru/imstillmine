@@ -450,7 +450,7 @@
  "w.howT": "방법",
  "w.how1": "저장소를 복제하고 `install.sh --domain votre-domaine.org --email vous@exemple.org`(전체 서버)를 실행하거나, 기존 사이트의 하위 폴더에는 `install.sh --path /aide`를 실행하세요.",
  "w.how2": "서버 없이: `deploy/make-static-zip.sh`가 Netlify, Cloudflare Pages 또는 Apache 호스팅에 바로 쓸 수 있는 zip을 만듭니다(`deploy/static-hosting.md` 참고).",
- "w.how3": "기본적으로 사본은 저희 API(api.imstillmine.com)를 호출하며, 이 API는 등록된 도메인에만 응답합니다. 아래에서 도메인을 등록하세요.",
+ "w.how3": "기본적으로 사본은 저희 API(imstillmine.com)를 호출하며, 이 API는 등록된 도메인에만 응답합니다. 아래에서 도메인을 등록하세요.",
  "w.regT": "도메인 등록하기",
  "w.regIntro": "사본이 저희 확인 API를 사용할 수 있도록, 사본의 origin을 알려주세요. 이메일로 답장드립니다.",
  "w.regOrigin": "사이트의 origin (https://…)",

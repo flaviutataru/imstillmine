@@ -450,7 +450,7 @@
  "w.howT": "कैसे करें",
  "w.how1": "रिपॉज़िटरी क्लोन करें और `install.sh --domain votre-domaine.org --email vous@exemple.org` चलाएँ (पूरा सर्वर), या किसी मौजूदा साइट के सब-फ़ोल्डर के लिए `install.sh --path /aide`।",
  "w.how2": "सर्वर के बिना: `deploy/make-static-zip.sh` एक zip बनाता है जो Netlify, Cloudflare Pages या Apache होस्टिंग के लिए तैयार है (देखें `deploy/static-hosting.md`)।",
- "w.how3": "डिफ़ॉल्ट रूप से कॉपी हमारे API (api.imstillmine.com) को कॉल करती है, जो केवल पंजीकृत डोमेन को ही जवाब देता है। अपना डोमेन नीचे पंजीकृत करें।",
+ "w.how3": "डिफ़ॉल्ट रूप से कॉपी हमारे API (imstillmine.com) को कॉल करती है, जो केवल पंजीकृत डोमेन को ही जवाब देता है। अपना डोमेन नीचे पंजीकृत करें।",
  "w.regT": "अपना डोमेन पंजीकृत करें",
  "w.regIntro": "ताकि आपकी कॉपी हमारे जाँच API का इस्तेमाल कर सके, हमें उसका origin बताएँ। हम आपको ई-मेल से जवाब देते हैं।",
  "w.regOrigin": "आपकी साइट का origin (https://…)",

@@ -15,8 +15,9 @@
 #   --email E           address for Let's Encrypt expiry notices (mode A, required unless --no-tls)
 #   --path /P           URL subfolder (mode B)
 #   --docroot DIR       document root of the existing site in mode B (default /var/www/html)
-#   --api-base URL      origin of the detection API (default https://api.imstillmine.com, which only answers
-#                       origins registered with us: see README.md, "For webmasters")
+#   --api-base URL      origin of the detection API (default https://imstillmine.com: site and API share that
+#                       origin, API under /api/v1/; it only answers origins registered with us and approved:
+#                       see README.md, "For webmasters")
 #   --same-origin       the API is served by this same site under /api/ (you provide it)
 #   --site-name NAME    branding: replaces "I'm Still Mine" in the texts (default I'm Still Mine)
 #   --logo-url URL      branding: your logo (https://... or a path relative to the site folder)
@@ -29,7 +30,7 @@
 #   --prefix DIR        (tests) write every system path under DIR instead of /
 set -euo pipefail
 
-DOMAIN="" EMAIL="" API_BASE="https://api.imstillmine.com" WWW=0 TLS=1 YES=0 WITH_ORT=0 PREFIX=""
+DOMAIN="" EMAIL="" API_BASE="https://imstillmine.com" WWW=0 TLS=1 YES=0 WITH_ORT=0 PREFIX=""
 SUBPATH="" DOCROOT="/var/www/html" SITE_NAME="I’m Still Mine" LOGO_URL="" CONTACT="contact@imstillmine.com" NOTICE=true
 REPO_URL="${IMSM_REPO_URL:-https://github.com/flaviutataru/imstillmine.git}"
 EXIT_URL='https://www.google.com/search?q=m%C3%A9t%C3%A9o'
@@ -88,7 +89,7 @@ for v in "$SITE_NAME" "$LOGO_URL" "$CONTACT"; do
   [[ "$v" == *["$BAD_CHARS"]* ]] && die "branding values must not contain quotes, backslashes or < >: $v"
   [[ "$v" =~ [[:cntrl:]] ]] && die "control characters are not allowed in branding values"
 done
-[ -n "$SITE_NAME" ] && [ "${#SITE_NAME}" -le 60 ] || die "--site-name: 1 to 60 characters"
+{ [ -n "$SITE_NAME" ] && [ "${#SITE_NAME}" -le 60 ]; } || die "--site-name: 1 to 60 characters"
 if [ -n "$LOGO_URL" ]; then
   [[ "$LOGO_URL" =~ ^(https://[^[:space:]]+|[A-Za-z0-9._/-]+)$ && "$LOGO_URL" != *..* && "$LOGO_URL" != //* ]] \
     || die "--logo-url must be https://... or a path relative to the site folder"
@@ -110,13 +111,16 @@ CONNECT="'self'"; [ -n "$API_BASE" ] && CONNECT="'self' $API_BASE"
 CSP="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src $CONNECT; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'"
 PERM="camera=(self), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), interest-cohort=()"
 
+if [ "$MODE" = path ]; then TLS_DESC="your existing site's"
+elif [ "$TLS" = 1 ]; then TLS_DESC="Let's Encrypt (webroot), contact $EMAIL"
+else TLS_DESC="none (--no-tls)"; fi
 cat <<EOF
 I'm Still Mine — static site installer ($MODE mode)
   site name  : $SITE_NAME
   where      : $([ "$MODE" = path ] && echo "subfolder $SUBPATH" || echo "$NAMES")
   files      : $WEBROOT
   API origin : ${API_BASE:-same origin (/api/ must be provided by you)}
-  TLS        : $([ "$MODE" = path ] && echo "your existing site's" || { [ "$TLS" = 1 ] && echo "Let's Encrypt (webroot), contact $EMAIL" || echo "none (--no-tls)"; })
+  TLS        : $TLS_DESC
 EOF
 if [ "$YES" != 1 ]; then
   read -r -p "Continue? [y/N] " a
@@ -208,7 +212,8 @@ nginx: add this block inside the existing server { } of your site, then: nginx -
 The page must be served over HTTPS: tool 2 needs it.
 EOF
   if [ -n "$API_BASE" ]; then
-    echo "API: $API_BASE must accept your site's origin (CORS). For api.imstillmine.com, see README.md, \"For webmasters\"."
+    echo "API: $API_BASE must accept your site's origin (CORS). For https://imstillmine.com, register your origin"
+    echo "     on https://imstillmine.com/#webmaster first: see README.md, \"For webmasters\"."
   fi
   exit 0
 fi
@@ -319,6 +324,6 @@ if [ -z "$API_BASE" ]; then
   echo "Note: the site calls /api/v1/... on $DOMAIN. Nothing answers there yet: provide that API yourself"
   echo "      (reverse proxy in $CONF), or re-run without --same-origin."
 else
-  echo "Note: $API_BASE must accept https://$DOMAIN as an origin (CORS). For api.imstillmine.com,"
-  echo "      see README.md, \"For webmasters\"."
+  echo "Note: $API_BASE must accept https://$DOMAIN as an origin (CORS). For https://imstillmine.com,"
+  echo "      register that origin on https://imstillmine.com/#webmaster first: see README.md, \"For webmasters\"."
 fi

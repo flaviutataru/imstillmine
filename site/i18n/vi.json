@@ -450,7 +450,7 @@
  "w.howT": "Cách làm",
  "w.how1": "Sao chép (clone) kho mã và chạy `install.sh --domain votre-domaine.org --email vous@exemple.org` (máy chủ đầy đủ), hoặc `install.sh --path /aide` cho một thư mục con của một trang hiện có.",
  "w.how2": "Không cần máy chủ: `deploy/make-static-zip.sh` tạo ra một tệp zip sẵn sàng cho Netlify, Cloudflare Pages hoặc lưu trữ Apache (xem `deploy/static-hosting.md`).",
- "w.how3": "Theo mặc định, bản sao gọi API của chúng tôi (api.imstillmine.com), vốn chỉ trả lời các tên miền đã đăng ký. Hãy đăng ký tên miền của bạn bên dưới.",
+ "w.how3": "Theo mặc định, bản sao gọi API của chúng tôi (imstillmine.com), vốn chỉ trả lời các tên miền đã đăng ký. Hãy đăng ký tên miền của bạn bên dưới.",
  "w.regT": "Đăng ký tên miền của bạn",
  "w.regIntro": "Để bản sao của bạn có thể dùng API xác minh của chúng tôi, hãy cho chúng tôi biết nguồn gốc (origin) của nó. Chúng tôi trả lời qua email.",
  "w.regOrigin": "Nguồn gốc trang của bạn (https://…)",

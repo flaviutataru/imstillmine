@@ -450,7 +450,7 @@
  "w.howT": "طريقة العمل",
  "w.how1": "استنسخ المستودع ونفِّذ `install.sh --domain votre-domaine.org --email vous@exemple.org` (خادم كامل)، أو `install.sh --path /aide` لمجلد فرعي ضمن موقع قائم.",
  "w.how2": "بدون خادم: ينتج `deploy/make-static-zip.sh` ملف zip جاهزًا لـ Netlify أو Cloudflare Pages أو استضافة Apache (انظر `deploy/static-hosting.md`).",
- "w.how3": "افتراضيًا تتصل النسخة بواجهة API الخاصة بنا (api.imstillmine.com)، التي لا تردّ إلا على النطاقات المسجَّلة. سجِّل نطاقك أدناه.",
+ "w.how3": "افتراضيًا تتصل النسخة بواجهة API الخاصة بنا (imstillmine.com)، التي لا تردّ إلا على النطاقات المسجَّلة. سجِّل نطاقك أدناه.",
  "w.regT": "سجِّل نطاقك",
  "w.regIntro": "لكي تتمكن نسختك من استخدام واجهة API للتحقق، أخبِرنا بأصلها (origin). نردّ عليك عبر البريد الإلكتروني.",
  "w.regOrigin": "أصل موقعك (https://…)",

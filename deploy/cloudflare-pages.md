@@ -37,20 +37,23 @@ compile.
 ### Point it at the API
 
 By default `site/config.js` has `IMSM_API_BASE = ''`, which means "call the API on this same site".
-A static host has no API, so set the real one:
+That is right for imstillmine.com itself (site and API on one server), but a static host has no API,
+so point your copy at ours, `https://imstillmine.com` (the API lives under `/api/v1/` there):
 
-- Easiest: before you deploy, edit `site/config.js` in your fork (GitHub lets you edit a file in the
+- **First, register your origin.** Our API only answers sites whose origin is **registered with us
+  and approved**. Open <https://imstillmine.com/#webmaster> ("Host a copy") and register your
+  `.pages.dev` or custom-domain origin (for example `https://your-project.pages.dev`). Until we
+  approve it, the checks on your copy show "service unavailable".
+- Then, before you deploy, edit `site/config.js` in your fork (GitHub lets you edit a file in the
   browser) and set:
   ```js
-  window.IMSM_API_BASE = 'https://api.imstillmine.com';
+  window.IMSM_API_BASE = 'https://imstillmine.com';
   ```
-  then also change `connect-src 'self'` to `connect-src 'self' https://api.imstillmine.com` in the
-  `<meta http-equiv="Content-Security-Policy">` tag of `site/index.html`, **and** in the
-  `Content-Security-Policy:` line of `site/_headers`. (The `make-static-zip.sh --api-base` script
-  does all three rewrites at once if you prefer to run it on a computer.)
-- `api.imstillmine.com` only answers sites whose origin is **registered with us**. Open the
-  "Host a copy" page of your live site (or the README section "For webmasters") and register your
-  `.pages.dev` or custom-domain origin first.
+  and `showMirrorNotice: true`. Then change `connect-src 'self'` to
+  `connect-src 'self' https://imstillmine.com` in the `<meta http-equiv="Content-Security-Policy">`
+  tag of `site/index.html`, **and** in the `Content-Security-Policy:` line of `site/_headers`.
+  (`deploy/make-static-zip.sh` does all of this at once if you prefer to run it on a computer: its
+  default `--api-base` is `https://imstillmine.com`.)
 
 ---
 
@@ -59,7 +62,7 @@ A static host has no API, so set the real one:
 ### Drag-and-drop (no Git, fastest)
 
 1. On a computer, download this repo as a ZIP and unzip it, or run
-   `deploy/make-static-zip.sh --api-base https://api.imstillmine.com` to get a ready folder.
+   `deploy/make-static-zip.sh` (API `https://imstillmine.com` by default) to get a ready folder.
 2. Go to **app.netlify.com**, sign in, open the **Sites** tab.
 3. Drag the **contents of the `site/` folder** (so `index.html` is at the top level — not the
    `site/` folder itself) onto the "Drag and drop your site output folder here" box.
@@ -101,7 +104,7 @@ Point it at the API the same way as for Cloudflare Pages (above).
 If your copy of the repository has no `site/_headers` file, run, on a computer, from the repo root:
 
 ```sh
-deploy/make-static-zip.sh --api-base https://api.imstillmine.com
+deploy/make-static-zip.sh            # API https://imstillmine.com by default
 ```
 
 It produces a zip whose top level already contains `_headers` (for Cloudflare Pages / Netlify) and

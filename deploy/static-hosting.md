@@ -20,8 +20,9 @@ browser. You can therefore host it on almost any static host.
 ## Quick start
 
 ```sh
-# From the repository root. Add --api-base if the API is on another origin than the site.
-deploy/make-static-zip.sh --api-base https://api.imstillmine.com --out imstillmine-site.zip
+# From the repository root. The API defaults to https://imstillmine.com (register your origin first,
+# see "Pointing at the API" below); --api-base <origin> picks another one, --same-origin uses your own /api/.
+deploy/make-static-zip.sh --out imstillmine-site.zip
 ```
 
 The zip contains the whole `site/` folder plus `_headers` and `.htaccess`. `lib/ort/` (12 MB, only
@@ -55,11 +56,14 @@ else on your server: no package, no existing config, no reload.
 
 `config.js` sets `window.IMSM_API_BASE`:
 
-- `''` (default) — same origin: the page calls `/api/v1/...` on the host that serves it. You must
-  provide that API yourself (it is the private detector repository).
-- `'https://api.imstillmine.com'` — our API. It answers only origins **registered with us**
-  (CORS); see the README section "For webmasters". `make-static-zip.sh --api-base <origin>` also
-  rewrites the `connect-src` of the `<meta>` CSP so the browser is allowed to reach it.
+- `''` (the repository's value) — same origin: the page calls `/api/v1/...` on the host that serves
+  it. That is how imstillmine.com itself runs (site and API on one server). A copy would have to
+  provide that API itself (it is the private detector repository): `make-static-zip.sh --same-origin`.
+- `'https://imstillmine.com'` — our API (under `/api/v1/` on the same origin as our site), the
+  default of `make-static-zip.sh` and `install.sh`. It answers only origins **registered with us and
+  approved** (CORS): register yours on <https://imstillmine.com/#webmaster> first; see the README
+  section "For webmasters". The scripts write it into `config.js` and into the `connect-src` of the
+  `<meta>` CSP, `_headers` and `.htaccess`, so the browser is allowed to reach it.
 
 ## What a mirror must not change
 

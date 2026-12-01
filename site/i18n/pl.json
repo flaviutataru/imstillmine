@@ -450,7 +450,7 @@
  "w.howT": "Jak to zrobić",
  "w.how1": "Sklonuj repozytorium i uruchom `install.sh --domain votre-domaine.org --email vous@exemple.org` (pełny serwer) albo `install.sh --path /aide` dla podfolderu istniejącej strony.",
  "w.how2": "Bez serwera: `deploy/make-static-zip.sh` tworzy zip gotowy dla Netlify, Cloudflare Pages lub hostingu Apache (zobacz `deploy/static-hosting.md`).",
- "w.how3": "Domyślnie kopia łączy się z naszym API (api.imstillmine.com), które odpowiada tylko zarejestrowanym domenom. Zarejestruj swoją poniżej.",
+ "w.how3": "Domyślnie kopia łączy się z naszym API (imstillmine.com), które odpowiada tylko zarejestrowanym domenom. Zarejestruj swoją poniżej.",
  "w.regT": "Zarejestruj swoją domenę",
  "w.regIntro": "Aby Twoja kopia mogła korzystać z naszego API weryfikacji, podaj jej adres źródłowy. Odpowiadamy e-mailem.",
  "w.regOrigin": "Adres źródłowy Twojej strony (https://…)",

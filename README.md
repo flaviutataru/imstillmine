@@ -40,6 +40,29 @@ This is a **first version**.
 - The figures on the homepage are listed with their sources and limits in the site's "Who we are" page. Nobody has measured how many people regret selling adult content online, and the site says so.
 - The InsightFace/ArcFace engine supported by `site/moteurs.js` is **not included**, because its weights are licensed for non-commercial research only. The site uses face-api (MIT).
 
+## Pour les webmasters / For webmasters
+*En bref : vous pouvez héberger une copie (un « miroir ») de ce site. Enregistrez d'abord l'origine de votre site sur <https://imstillmine.com/#webmaster> ; une fois approuvée, votre copie utilise notre API sur `https://imstillmine.com`. La détection reste sur notre serveur.*
+
+**What a mirror is.** A mirror is a copy of the public `site/` folder served from your own domain, subdomain or subfolder (for example `https://help.example.org/` or `https://example.org/aide/`). The pages, the walkthrough and the face comparison run entirely in your visitors' browsers. Only the image check ("check my photos") asks our server, through its public API.
+
+**Where the API is.** imstillmine.com serves its site and its API from the same server and the same origin: `https://imstillmine.com`, with the API under `/api/v1/`. There is no separate API host. A mirror therefore calls `https://imstillmine.com/api/v1/...` from another origin, which the browser only allows if our API answers CORS for that origin.
+
+**1. Register your origin first.** Our API only answers origins that are **registered with us and approved**. Open <https://imstillmine.com/#webmaster> ("Host a copy") and send the origin of your site (`https://` + host, plus `:port` if any, no path: `https://example.org` also covers `https://example.org/aide/`), a contact address and a word about your project. We check it and reply by email. Until it is approved, the checks on your copy answer "service unavailable"; everything else on the page works.
+
+**2. Install it.** All three ways default to the API `https://imstillmine.com`, write `config.js`, and set the Content-Security-Policy to `connect-src 'self' https://imstillmine.com` (both the `<meta>` tag in `index.html` and the HTTP headers they write):
+- **Whole server** (Ubuntu / Debian, installs nginx and a Let's Encrypt certificate):
+  `sudo ./install.sh --domain help.example.org --email you@example.org [--www]`
+- **Subfolder of a site you already run** (nginx or Apache; touches nothing else on the server):
+  `./install.sh --path /aide [--docroot /var/www/html]`, then add the nginx `location` block it prints (Apache uses the `.htaccess` it writes).
+- **Static zip** for Netlify, Cloudflare Pages or shared hosting (no server access needed):
+  `deploy/make-static-zip.sh --out imstillmine-site.zip`, then upload the contents. See `deploy/static-hosting.md` and `deploy/cloudflare-pages.md` (which also explains a fork without any script).
+
+Useful options: `--site-name`, `--logo-url`, `--contact-email` (branding), `--api-base <origin>` (another API), `--same-origin` (you provide `/api/` yourself). Run `./install.sh --help` for the full list. The site must be served over HTTPS.
+
+**The mirror notice.** A copy shows a small footer line, "Based on the free I'm Still Mine project", with a link to the original. `install.sh` and `make-static-zip.sh` turn it on (`showMirrorNotice: true` in `config.js`); the repository's own `site/config.js` has `false` only because it is imstillmine.com's file. Please keep it, keep `IMSM_HEATMAPS = false`, add no analytics or tracking, and do not call your site I'm Still Mine (see "What we will never do" above).
+
+**Detection stays on our server.** A mirror contains no detector: it sends the suspect image (in shuffled pieces, see `docs/API.md`) to our API and shows the coarse verdict it gets back, under the same daily limits as on imstillmine.com.
+
 ## Licence
 Apache License 2.0 for our code (see `LICENSE`). Third-party components keep their own licences (see `NOTICE`).
 

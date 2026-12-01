@@ -450,7 +450,7 @@
  "w.howT": "Cara melakukannya",
  "w.how1": "Klon repositori dan jalankan `install.sh --domain votre-domaine.org --email vous@exemple.org` (server penuh), atau `install.sh --path /aide` untuk subfolder dari situs yang sudah ada.",
  "w.how2": "Tanpa server: `deploy/make-static-zip.sh` menghasilkan zip yang siap untuk Netlify, Cloudflare Pages, atau hosting Apache (lihat `deploy/static-hosting.md`).",
- "w.how3": "Secara default, salinan memanggil API kami (api.imstillmine.com), yang hanya menjawab domain terdaftar. Daftarkan domain Anda di bawah ini.",
+ "w.how3": "Secara default, salinan memanggil API kami (imstillmine.com), yang hanya menjawab domain terdaftar. Daftarkan domain Anda di bawah ini.",
  "w.regT": "Daftarkan domain Anda",
  "w.regIntro": "Agar salinan Anda dapat menggunakan API verifikasi kami, beri tahu kami asal (origin)-nya. Kami membalas melalui email.",
  "w.regOrigin": "Asal situs Anda (https://…)",

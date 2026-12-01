@@ -450,7 +450,7 @@
  "w.howT": "কীভাবে করবেন",
  "w.how1": "রিপোজিটরি ক্লোন করুন এবং `install.sh --domain votre-domaine.org --email vous@exemple.org` চালান (পূর্ণ সার্ভার), অথবা কোনো বিদ্যমান সাইটের সাব-ফোল্ডারের জন্য `install.sh --path /aide`।",
  "w.how2": "সার্ভার ছাড়াই: `deploy/make-static-zip.sh` একটি zip তৈরি করে যা Netlify, Cloudflare Pages বা Apache হোস্টিংয়ের জন্য প্রস্তুত (দেখুন `deploy/static-hosting.md`)।",
- "w.how3": "ডিফল্টভাবে কপিটি আমাদের API (api.imstillmine.com)-কে কল করে, যা কেবল নিবন্ধিত ডোমেইনকেই উত্তর দেয়। নিচে আপনারটি নিবন্ধন করুন।",
+ "w.how3": "ডিফল্টভাবে কপিটি আমাদের API (imstillmine.com)-কে কল করে, যা কেবল নিবন্ধিত ডোমেইনকেই উত্তর দেয়। নিচে আপনারটি নিবন্ধন করুন।",
  "w.regT": "আপনার ডোমেইন নিবন্ধন করুন",
  "w.regIntro": "আপনার কপি যেন আমাদের যাচাই API ব্যবহার করতে পারে, সে জন্য এর origin জানান। আমরা ই-মেইলে উত্তর দিই।",
  "w.regOrigin": "আপনার সাইটের origin (https://…)",
