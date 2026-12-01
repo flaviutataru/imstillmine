@@ -120,7 +120,9 @@ ${['c1','c2','c3','c4','c5'].map(id=>`<div class="q"><p>${t('p.4.'+id)}</p><div 
 ${['s1','s2','s3','s4'].map(id=>`<label class="f" for="${id}">${t('p.5.'+id)}</label><input type="range" id="${id}" data-s="1" min="0" max="10" value="${+(S.self[id]??5)}"><div style="display:flex;justify-content:space-between;color:var(--soft);font-size:14px"><span>${t('p.5.'+id+'a')}</span><span>${t('p.5.'+id+'b')}</span></div>`).join('')}
 <div class="res" id="selfRes" aria-live="polite"></div>`},
 {h:()=>S.sent?`<div role="status">${t('p.6.sent',{code:S.sent})}</div>`:`${t('p.6.intro')}
-<form id="reqF">
+${S.answers.age==='yes'?'':`<div class="q"><p>${t('p.0.q')}</p><div class="opts">${radios('age',['yes','no'],S.answers)}</div></div>
+<div id="minor" class="alert ${S.answers.age==='no'?'':'hide'}">${t('p.0.minor')}</div>`}
+<form id="reqF" class="${S.answers.age==='yes'?'':'hide'}">
 <label class="f" for="rp">${t('p.6.pseudo')}</label><input id="rp" required placeholder="${t('p.6.pseudoPh')}" maxlength="30">
 <label class="f" for="rc">${t('p.6.how')}</label>
 <select id="rc"><option value="email">E-mail</option><option value="sms">SMS</option></select>
@@ -173,7 +175,9 @@ pg.addEventListener('click', e => {
 dots.addEventListener('click', e => { const i = e.target.dataset.step; if (i !== undefined) { S.step = +i; renderF(true); } });
 pg.addEventListener('change', e => {
   const el = e.target;
-  if (el.name === 'age') { S.answers.age = el.value; $('minor').classList.toggle('hide', el.value !== 'no'); }
+  if (el.name === 'age') { S.answers.age = el.value; $('minor').classList.toggle('hide', el.value !== 'no');
+    /* the appointment form (reachable directly via "#parcours?rdv") only shows once the person says they are 18+ */
+    const f = $('reqF'); if (f) f.classList.toggle('hide', el.value !== 'yes'); }
   else if (el.dataset.c) { S.coerc[el.name] = el.value; coerc(); }
   else if (el.type === 'radio') S.answers[el.name] = el.value;
 });
@@ -427,11 +431,22 @@ function loadOutils(){
   const sc = document.createElement('script'); sc.id = 'outilsJs'; sc.src = 'outils.js';
   sc.addEventListener('load', () => window.initOutils()); document.body.appendChild(sc);
 }
+/* "#parcours?rdv" opens the walkthrough directly at its last step, the anonymous appointment request
+   ("Parler à un psy" in the menu, "J'ai besoin de parler" on the homepage). */
+const RDV = STEPS.length - 1;
+const wantsRdv = () => /[?&]rdv\b/.test(location.hash);
+let navKey = 'accueil', viaRdv = false;
 function route(focus){
   const v = viewOf(), changed = v !== curView; curView = v;
+  navKey = v === 'parcours' && wantsRdv() ? 'psy' : v;
+  if (v === 'parcours' && window.__booted) {
+    /* a plain "#parcours" after a jump to the appointment step starts the walkthrough from the beginning */
+    if (navKey === 'psy') { viaRdv = true; if (S.step !== RDV) { S.step = RDV; renderF(); } }
+    else if (viaRdv) { viaRdv = false; if (!S.sent && S.step !== 0) { S.step = 0; renderF(); } }
+  }
   showView(v);
   document.querySelectorAll('nav.site a').forEach(a => {
-    const on = a.dataset.n === v; a.classList.toggle('on', on);
+    const on = a.dataset.n === navKey; a.classList.toggle('on', on);
     if (on) { a.setAttribute('aria-current', 'page'); const n = a.parentNode; n.scrollLeft = a.offsetLeft-n.clientWidth/2+a.offsetWidth/2; } else a.removeAttribute('aria-current');
   });
   if (v === 'medecin') renderInbox();
@@ -500,5 +515,5 @@ addEventListener('hashchange', () => route(true));
 renderSlots();
 curView = viewOf(); showView(curView);              /* show the right view at once: no layout jump while translations load */
 brandStatic();
-(window.i18nReady || Promise.resolve()).then(() => { window.__booted = true; renderF(); route(false); brandStatic(); });
+(window.i18nReady || Promise.resolve()).then(() => { window.__booted = true; if (viewOf() === 'parcours' && wantsRdv()) { S.step = RDV; viaRdv = true; } renderF(); route(false); brandStatic(); });
 })();

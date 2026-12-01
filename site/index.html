@@ -320,6 +320,23 @@ h1.xl{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.015em;line-height:1.04}
   .figs{margin-top:0}
   .shatter .thread,.shatter .knot{display:none}   /* the panel covers the break: its own thread carries the red */
 }
+@media(min-width:1000px){                         /* first screen: keep the three doors in view on a 900 px-tall laptop */
+  nav.site a{padding:8px 9px;font-size:15px}
+  .hero{padding-top:32px;padding-bottom:32px}
+  .hero .heroin{max-width:1200px;grid-template-columns:minmax(0,1fr) minmax(380px,520px);align-items:start}
+  .doors .doorgrid,.doors .strip{max-width:1200px}
+  .figq{font-size:15px}
+  h1.xl{font-size:clamp(34px,3.5vw,48px)}
+  .h1sub{font-size:.55em}
+  .tagline{font-size:17px}
+  .lede{font-size:17px}
+  .figs{padding:14px 20px 10px}
+  .figbig{font-size:clamp(32px,3.2vw,40px);margin-bottom:6px}
+  .figbig.t{font-size:clamp(24px,2.4vw,28px)}
+  .figtxt{font-size:14.5px;line-height:1.5}
+  .figdots{margin-bottom:8px;max-height:96px;width:auto;max-width:100%}
+  .doors{padding-top:22px}
+}
 @media(max-width:999px){
   .hero{padding-top:200px}
   .shatter{height:200px;opacity:1}                 /* the glass stays above the text, never behind it */
@@ -359,6 +376,75 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 .sendbox ul{margin:8px 0 12px;padding-inline-start:20px}
 .sendbox label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}
 .sendbox label.chk input{margin-top:4px;flex:none}
+
+/* v4 — homepage "three doors" (option A): hero text + figures, then three ways in.
+   Below 1000px the hero box and its inner grid dissolve (display:contents) so that the doors can sit
+   between the hero text and the figures panel on a phone or tablet, without moving any DOM node. */
+.hero .heroin{position:static}
+.herotext>:not(.shatter),.figs{position:relative}
+.h1sub{display:block;margin-top:.3em;font-size:.58em;line-height:1.18;font-weight:500;color:var(--soft);letter-spacing:0}
+.doors{background:var(--paper);padding:28px max(5vw,16px) 30px;border-bottom:1px solid var(--line)}
+.doorgrid,.strip{max-width:1040px;margin-inline:auto}
+.doorgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.door{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.door h3{font-size:clamp(20px,2vw,24px);line-height:1.2;margin:0}
+.door-ico{width:32px;height:32px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.door-d{font-size:15.5px;line-height:1.55;color:var(--soft);margin:0}
+.door-beta{font-size:13.5px;line-height:1.5;color:var(--soft);margin:0}
+.door-s,.door-hlink,.door-chev{display:none}
+a.btn.door-cta{margin-top:auto;font-weight:600;padding:12px 20px;white-space:normal;text-align:center;justify-content:center}
+a.btn.door-cta.ghost{background:var(--bg);color:var(--ink);border:1.5px solid var(--ink)}
+a.btn.door-cta.ghost:hover{background:var(--ink);color:#fff}
+.door.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.door.dark .door-ico{stroke:#f09595}
+.door.dark .door-d,.door.dark .door-s{color:#f3e6e8}
+.door.dark a.btn.door-cta{background:#fff;color:var(--ink);border-color:#fff}
+.door.dark a.btn.door-cta:hover{background:#f3e6e8;border-color:#f3e6e8}
+.door.dark a:focus-visible{outline-color:#fff}
+.door-ch{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14.5px;line-height:1.4;color:#f3e6e8}
+.door-ch li{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.door-ch svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.pill{font-size:12px;font-weight:600;line-height:1.5;color:var(--ink);background:#f7c1c1;border-radius:999px;padding:1px 9px}
+.strip{list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:24px;margin-bottom:0;padding:18px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--soft)}
+.strip .urg{color:var(--ink)}
+@media(max-width:999px){
+  .hometop{display:flex;flex-direction:column}
+  .hometop>.hero,.hero .heroin{display:contents}
+  .herotext{order:1;position:relative;overflow:hidden;max-width:none!important;background:var(--bg);border-bottom:1px solid var(--line);padding:210px max(5vw,16px) 24px}
+  .herotext>:not(.shatter){max-width:40rem}
+  .herotext .shatter{height:200px;opacity:1}
+  .doors{order:2}
+  .figs{order:3;margin:24px max(5vw,16px) 8px;width:auto;max-width:36rem}
+  .door{padding:18px}
+  a.btn.door-cta{align-self:stretch}
+}
+@media(max-width:699px){
+  .herotext{padding:138px 16px 16px}
+  .herotext .shatter{height:132px;width:170%;left:auto;right:-14%}
+  [dir=rtl] .herotext .shatter{right:auto;left:-14%;transform:scaleX(-1)}
+  .tagline{font-size:15px;margin:0 0 6px}
+  h1.xl{font-size:30px;line-height:1.1;margin-bottom:0}
+  .h1sub{font-size:20px;line-height:1.2;margin-top:8px}
+  .herotext .lede{font-size:15px;line-height:1.45;margin:8px 0 0}
+  .doors{padding:14px 16px 16px}
+  .doorgrid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .door{display:grid;grid-template-columns:28px minmax(0,1fr) 16px;grid-template-areas:"ico t chev" "ico s chev";column-gap:12px;row-gap:2px;align-items:center;padding:12px 14px;border-radius:14px;min-height:56px}
+  .door-ico{grid-area:ico;width:28px;height:28px;stroke-width:2}
+  .door h3{grid-area:t;font:600 15.5px/1.3 "DM Sans",system-ui,sans-serif}
+  .door-s{display:block;grid-area:s;font-size:13px;line-height:1.4;color:var(--soft);margin:0}
+  .door-d,.door-beta,.door-ch,.door-cta,.door-htext{display:none!important}
+  .door-hlink{display:inline;color:inherit;text-decoration:none}
+  .door-hlink::after{content:"";position:absolute;inset:0;border-radius:14px}
+  .door-hlink:focus-visible{outline:none}
+  .door-hlink:focus-visible::after{outline:3px solid var(--acc);outline-offset:2px}
+  .door.dark .door-hlink:focus-visible::after{outline-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+  .door:has(.door-hlink:hover){border-color:var(--ink)}
+  .door-chev{display:block;grid-area:chev;width:16px;height:16px;fill:none;stroke:var(--soft);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .door.dark .door-chev{stroke:#f3e6e8}
+  [dir=rtl] .door-chev{transform:scaleX(-1)}
+  .strip{margin-top:12px;padding-top:10px;gap:4px 18px;font-size:13.5px}
+  .figs{margin:18px 16px 8px;padding:14px 16px 12px}
+}
 </style>
 </head>
 <body>
@@ -373,10 +459,11 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 <div class="tools-right"><label class="langsel"><span class="sr" data-i="s.langLabel">Langue</span><select id="langSel" aria-label="Langue / Language"></select></label><button class="qexit" id="qexit" type="button" data-i="p.exit">Quitter vite</button><button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="sitenav" data-i="s.menu">Menu</button></div>
 <nav aria-label="Navigation principale" class="site" id="sitenav">
 <a data-i="s.nav.2" data-n="accueil" href="#accueil">Accueil</a>
+<a data-i="r.btn" data-n="outils" href="#outils?t2">Vérifier une image</a>
+<a data-i="s.nav.psy" data-n="psy" href="#parcours?rdv">Parler à un psy</a>
 <a data-i="s.nav.3" data-n="parcours" href="#parcours">Le parcours</a>
 <a data-i="s.nav.4" data-n="apropos" href="#apropos">Qui sommes-nous</a>
 <a data-i="s.nav.5" data-n="photos" href="#photos">Vérifier mes photos</a>
-<a data-i="s.nav.6" data-n="outils" href="#outils">Outils</a>
 <a data-i="s.nav.7" data-n="plateformes" href="#plateformes">Plateformes</a>
 <a data-i="s.nav.8" data-n="soignants" href="#soignants">Soignants</a>
 <a class="give" data-i="s.nav.10" data-n="dons" href="#dons">Donner aux associations, pas à nous</a>
@@ -384,7 +471,10 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 </header>
 <!-- ============ ACCUEIL ============ -->
 <div class="view on" id="v-accueil" role="main">
-<section class="hero">
+<div class="hometop">
+<section class="hero" aria-labelledby="heroT">
+<div class="heroin">
+<div class="herotext">
 <svg aria-hidden="true" class="shatter" viewBox="0 0 1200 620" preserveAspectRatio="xMaxYMid slice">
 <g class="shards" opacity=".7"><path class="shard" d="M905 250 L1010 170 L1060 300 Z"/><path class="shard" d="M905 250 L840 380 L960 410 Z"/></g>
 <g class="c">
@@ -399,12 +489,9 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 <path class="thread" style="--len:569" d="M905 250 Q888.7 278.0 877.5 286.6 Q885.8 321.2 899.3 336.5 Q874.8 362.3 855.4 368.7 Q863.7 403.3 877.2 418.6 Q852.7 444.4 833.3 450.8 Q841.6 485.4 855.1 500.7 Q830.6 526.5 811.2 532.9 Q819.5 567.6 833.0 582.8 Q808.5 608.6 789.1 615.1 Q792.0 637.2 800.0 640.0"/>
 <circle class="knot" cx="905" cy="250" r="6"/>
 </svg>
-<div class="heroin">
-<div>
 <p class="tagline" data-i="s.tagline">Ton corps. Tes images. Ton choix.</p>
-<h1 class="xl" data-i="s.accueil.1">Tu penses vendre du contenu adulte en ligne ? Prends dix minutes avant.</h1>
+<h1 class="xl" id="heroT"><span data-i="s.accueil.h1">Ton image t’appartient, même truquée.</span> <span class="h1sub" data-i="s.accueil.1">Tu penses vendre du contenu adulte en ligne ? Prends dix minutes avant.</span></h1>
 <p class="lede" data-i="s.accueil.2">Un parcours gratuit, anonyme et sans jugement pour regarder en face ce que beaucoup découvrent trop tard : ce qui reste en ligne, l'argent réel, la vie d'après, et si c'est vraiment ton choix.</p>
-<div class="ctas" data-i="s.accueil.3"><a class="btn main" href="#parcours">Commencer le parcours</a><a class="btn" href="#photos">Vérifier mes photos</a></div>
 </div>
 <section class="figs" id="figs" aria-labelledby="figsT">
 <div class="fighead"><h2 id="figsT" data-i="f.title">Et après ? Ce que disent les chiffres</h2><span id="figPos">1 / 7</span></div>
@@ -430,25 +517,50 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 </svg>
 </div>
 </section>
-<section class="band checkband">
-<div class="wrapw two">
-<div class="page hcheck">
-<h2 data-i="h.check.title">Vérifie si tu es victime d'un deepfake</h2>
-<p data-i="h.check.text">Choisis l'image que tu as trouvée. Elle est vérifiée par notre serveur puis effacée ; ton selfie, lui, ne quitte jamais ton téléphone.</p>
-<label class="btn main filebtn" for="homeFile" data-i="h.check.btn">Choisir l'image</label><input accept="image/*" class="sr" id="homeFile" type="file"/>
-<p class="small" data-i="h.check.more">Tu pourras ensuite la comparer à ton visage et préparer un rapport.</p>
-<p class="small" data-i="o.minor">.</p>
-</div>
-<div class="page hstats" aria-live="polite">
-<h2 data-i="h.stats.title">Nos chiffres, en vrai</h2>
-<div class="kpis"><div><b id="kChecks">–</b><span data-i="h.stats.checks">Images vérifiées</span></div><div><b id="kLikely">–</b><span data-i="h.stats.likely">Avec des signes clairs de trucage</span></div><div><b id="kApts">–</b><span data-i="h.stats.apts">Demandes d'aide transmises à des soignants</span></div></div>
-<svg id="statsChart" class="chart" viewBox="0 0 300 90" role="img" aria-label=""></svg>
-<p class="small"><span data-i="h.stats.days">30 derniers jours</span> · <span data-i="h.stats.note">De simples compteurs, sans aucune donnée personnelle.</span></p>
-<p class="small hide" id="statsNone">Pas encore de chiffres : le site vient d'ouvrir.</p>
-</div>
-</div>
+<section class="doors" id="portes" aria-labelledby="doorsT">
+<h2 class="sr" id="doorsT" data-i="s.doors.title">Par où veux-tu commencer ?</h2>
+<div class="doorgrid">
+<section class="door" aria-labelledby="door1T">
+<svg class="door-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="14"/><circle cx="18" cy="18" r="7"/><path d="M18 4v6M18 26v6M4 18h6M26 18h6"/></svg>
+<h3 id="door1T"><a class="door-hlink" href="#outils?t2" data-i="s.door1.t">Une image de moi circule</a><span class="door-htext" data-i="s.door1.t">Une image de moi circule</span></h3>
+<p class="door-d" data-i="s.door1.d">Le radar à deepfakes cherche les traces d’une IA ou d’une retouche du visage. L’image n’est pas gardée.</p>
+<p class="door-s" data-i="s.door1.s">Le radar à deepfakes vérifie l’image (bêta).</p>
+<p class="door-beta" data-i="s.door1.beta">Version bêta : le radar donne un avis, pas une preuve.</p>
+<a class="btn main door-cta" href="#outils?t2" data-i="r.btn">Vérifier une image</a>
+<svg class="door-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg>
 </section>
-<section class="band">
+<section class="door dark" aria-labelledby="door2T">
+<svg class="door-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M6 9h24v15H15l-6 5v-5H6z"/></svg>
+<h3 id="door2T"><a class="door-hlink" href="#parcours?rdv" data-i="s.door2.t">J’ai besoin de parler</a><span class="door-htext" data-i="s.door2.t">J’ai besoin de parler</span></h3>
+<p class="door-d" data-i="s.door2.d">Des psychologues et des psychiatres bénévoles t’écoutent, gratuitement, sans que tu donnes ton nom.</p>
+<p class="door-s" data-i="s.door2.s">Psy bénévole gratuit, au cabinet ou en téléconsultation.</p>
+<ul class="door-ch">
+<li><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2.5 4.5 9 10l6.5-5.5"/></svg><span data-i="s.door2.mail">Réponse par e-mail ou SMS</span></li>
+<li><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="13" height="12" rx="1.5"/><path d="M2.5 7.5h13M6 2v3M12 2v3"/></svg><span data-i="s.door2.rdv">Au cabinet</span></li>
+<li><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><rect x="2" y="5" width="10" height="8" rx="1.5"/><path d="m12 8 4-2.5v7L12 10"/></svg><span data-i="s.door2.video">En téléconsultation</span></li>
+</ul>
+<a class="btn door-cta" href="#parcours?rdv" data-i="p.6.submit">Demander un rendez-vous</a>
+<svg class="door-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg>
+</section>
+<section class="door" aria-labelledby="door3T">
+<svg class="door-ico" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="14"/><path d="M18 10v8l5 4"/></svg>
+<h3 id="door3T"><a class="door-hlink" href="#parcours" data-i="s.door3.t">Je pense à vendre du contenu intime</a><span class="door-htext" data-i="s.door3.t">Je pense à vendre du contenu intime</span></h3>
+<p class="door-d" data-i="s.door3.d">Dix minutes, sans jugement, pour regarder ce que beaucoup découvrent trop tard : ce qui reste en ligne, l’argent réel, la vie après.</p>
+<p class="door-s" data-i="s.door3.s">Dix minutes, sans jugement, avant de te lancer.</p>
+<a class="btn door-cta ghost" href="#parcours" data-i="s.door3.cta">Commencer le parcours</a>
+<svg class="door-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5"/></svg>
+</section>
+</div>
+<ul class="strip">
+<li data-i="s.strip.1">Pas de compte, pas de cookies de suivi.</li>
+<li data-i="s.strip.2">« Quitter vite » ferme le site en un geste.</li>
+<li class="urg" data-i="s.strip.3">Danger immédiat : <b>112</b></li>
+<li class="urg" data-i="s.strip.4">Idées noires : <b>3114</b>, 24 h/24</li>
+</ul>
+</section>
+</div>
+<section class="band values" aria-labelledby="valuesT">
+<h2 class="sr" id="valuesT" data-i="s.apropos.3">Nos engagements</h2>
 <div class="wrapw three">
 <div><h3 data-i="s.accueil.4">Anonyme</h3><p data-i="s.accueil.5">Pas de compte, pas d'e-mail, pas de nom. Fermer l'onglet efface tout.</p></div>
 <div><h3 data-i="s.accueil.6">Sans jugement</h3><p data-i="s.accueil.7">Personne ne cherche à te faire changer d'avis. Tu décides, mais en connaissance de cause.</p></div>
@@ -461,7 +573,7 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 <p data-i="r.intro">.</p>
 <ul class="rlist"><li data-i="r.l1">.</li><li data-i="r.l2">.</li><li data-i="r.l3">.</li></ul>
 <p class="small" data-i="r.limit">.</p>
-<a class="btn" href="#outils" data-i="r.btn">Vérifier une image</a>
+<a class="btn" href="#outils?t2" data-i="r.btn">Vérifier une image</a>
 </div>
 <div class="page rdemo" aria-hidden="true">
 <svg viewBox="0 0 320 250" class="rsvg">
@@ -481,14 +593,32 @@ label.filebtn:has(+ input:focus-visible){outline:3px solid var(--acc);outline-of
 </svg>
 </div>
 </div></section>
+<section class="band checkband" aria-labelledby="checkT">
+<div class="wrapw two">
+<div class="page hcheck">
+<h2 id="checkT" data-i="h.check.title">Vérifie si tu es victime d'un deepfake</h2>
+<p data-i="h.check.text">Choisis l'image que tu as trouvée. Elle est vérifiée par notre serveur puis effacée ; ton selfie, lui, ne quitte jamais ton téléphone.</p>
+<label class="btn main filebtn" for="homeFile" data-i="h.check.btn">Choisir l'image</label><input accept="image/*" class="sr" id="homeFile" type="file"/>
+<p class="small" data-i="h.check.more">Tu pourras ensuite la comparer à ton visage et préparer un rapport.</p>
+<p class="small" data-i="o.minor">.</p>
+</div>
+<div class="page hstats" aria-live="polite">
+<h2 data-i="h.stats.title">Nos chiffres, en vrai</h2>
+<div class="kpis"><div><b id="kChecks">–</b><span data-i="h.stats.checks">Images vérifiées</span></div><div><b id="kLikely">–</b><span data-i="h.stats.likely">Avec des signes clairs de trucage</span></div><div><b id="kApts">–</b><span data-i="h.stats.apts">Demandes d'aide transmises à des soignants</span></div></div>
+<svg id="statsChart" class="chart" viewBox="0 0 300 90" role="img" aria-label=""></svg>
+<p class="small"><span data-i="h.stats.days">30 derniers jours</span> · <span data-i="h.stats.note">De simples compteurs, sans aucune donnée personnelle.</span></p>
+<p class="small hide" id="statsNone">Pas encore de chiffres : le site vient d'ouvrir.</p>
+</div>
+</div>
+</section>
 <section class="band helpband" id="aide" aria-labelledby="helpT"><div class="wrapw"><div class="page help">
 <h2 id="helpT" data-i="h.help.title">Quelqu'un te force ?</h2>
 <p data-i="h.help.text">.</p>
 <ul class="helplist" data-i="h.help.list"></ul>
 </div></div></section>
-<section class="band alt">
+<section class="band alt" aria-labelledby="stepsT">
 <div class="wrapw">
-<h2 data-i="s.accueil.10">Ce que tu trouveras dans le parcours</h2>
+<h2 id="stepsT" data-i="s.accueil.10">Ce que tu trouveras dans le parcours</h2>
 <ol class="steps">
 <li data-i="s.accueil.11"><b>Ce qui reste en ligne</b><span>Fuites, captures d'écran, reconnaissance faciale, deepfakes.</span></li>
 <li data-i="s.accueil.12"><b>L'argent réel</b><span>Ce qu'il te resterait vraiment après commissions et cotisations.</span></li>

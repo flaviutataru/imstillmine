@@ -441,8 +441,10 @@ function wipe(silent){stopCam();T.run1++;T.run2++;['ref','refFrom','match','img2
   $('camStart').classList.remove('hide');$('step2').classList.add('dim');if(!silent)$('wipeMsg').textContent=tt('o.wiped')}
 window.__imsmWipe=wipe;
 function pending(){const f=window.__homeFile;if(!f)return;window.__homeFile=null;showTab('t2');T.match=null;analyse(f,'home').catch(err=>$('sigOut').textContent=err.message)}
+/* "#outils?t2" (homepage door, menu "Vérifier une image") opens tool 2 directly */
+function tabFromHash(){if(/[?&]t2\b/.test(location.hash))showTab('t2')}
 window.initOutils=function(){
-  if(window.__outilsInit){pending();return}window.__outilsInit=true;
+  if(window.__outilsInit){tabFromHash();pending();return}window.__outilsInit=true;
   tabCtl=window.imsmTabs?window.imsmTabs($('oTabs'),'data-o',showPanel):null;
   if(!tabCtl)document.querySelectorAll('#v-outils .tabs button').forEach(b=>b.addEventListener('click',()=>showPanel(b.dataset.o)));
   $('camStart').addEventListener('click',()=>startCam().catch(e=>setStatus(e.message)));
@@ -456,6 +458,7 @@ window.initOutils=function(){
   addEventListener('hashchange',()=>{if(location.hash.split('?')[0]!=='#outils')stopCam()});
   addEventListener('pagehide',stopCam);
   document.addEventListener('langchange',()=>{renderChecklist();if(T.file2&&T.signals)buildReport()});
+  tabFromHash();
   pending();                                   /* models are NOT loaded here: only when tool 1 is used */
 };
 })();
